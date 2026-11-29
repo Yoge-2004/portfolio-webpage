@@ -1,0 +1,20 @@
+{
+  "name": "Yogeshwaran Muthuraman — 3D Developer Studio",
+  "short_name": "YM Studio",
+  "description": "Interactive 3D developer studio portfolio of Yogeshwaran Muthuraman — Software Engineer at LTM & ICISD'26 Published Applied ML Researcher.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "categories": ["portfolio", "developer", "technology", "education"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

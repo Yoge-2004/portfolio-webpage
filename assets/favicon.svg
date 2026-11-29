@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #0b0c10; stroke: #f59e0b; }
+    .txt { fill: #f5f3ef; }
+    .dot { fill: #f59e0b; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #eae6df; stroke: #d97706; }
+      .txt { fill: #141413; }
+      .dot { fill: #d97706; }
+    }
+  </style>
+  <rect class="bg" x="3" y="3" width="58" height="58" rx="16" stroke-width="3"/>
+  <text class="txt" x="30" y="42" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="28" letter-spacing="-1">YM</text>
+  <circle class="dot" cx="50" cy="16" r="4"/>
+</svg>
