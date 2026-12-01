@@ -39,7 +39,7 @@ const cursor = new CursorController({
 });
 
 narrator = new NarratorService({
-  onFocus: (target) => ui && ui.setFocus(target),
+  onFocus: (target) => ui && ui.setFocus(target, { scroll: true }),
   onSceneAction: (act) => {
     if (act === 'pulseHolo' && scene) scene.pulseHologram(0xfb7185, 2.0);
   },
@@ -68,7 +68,8 @@ scene = new StudioScene({
   cursor,
   audio,
   callbacks: {
-    onFocus: (t) => ui && ui.setFocus(t),
+    onFocus: (t) => ui && ui.setFocus(t, { scroll: true }),
+    onSelectSystem: (idx) => ui && ui.selectSystem(idx),
     onScreenMode: (m) => ui && ui.setScreenMode(m),
     onToggleLamp: () => ui && ui.toggleLamp(),
     onRunCmd: (c) => ui && ui.runTerminalCmd(c),

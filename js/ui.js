@@ -1,13 +1,15 @@
 /* ==========================================================================
-   ui.js — DOM View Controller (Theme, Favicon, AI Lab, Systems, Lightbox, Sheet)
+   ui.js — DOM View Controller (6-Frame Scroll Sync, Theme, AI Lab, Systems, LB)
    ========================================================================== */
 
-import { FOCUS_LABELS, SYSTEMS, AI_PRESETS, AI_RULES } from './data.js';
+import { SYSTEMS, AI_PRESETS, AI_RULES } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const FRAME_ORDER = ['studio', 'monitor', 'education', 'hologram', 'xai', 'server', 'backend', 'security', 'plaque', 'contact'];
 
 export class StudioUI {
   constructor({ scene, audio, sensors, narrator }) {
@@ -18,14 +20,15 @@ export class StudioUI {
     this.root = document.documentElement;
     this.toastTimer = 0;
     this.lbIdx = 0;
+    this._renderSystem = null;
 
     this._initTheme();
     this._initClock();
     this._initControls();
+    this._initFrameObserver();
     this._initAILab();
     this._initSystems();
     this._initLightbox();
-    this._initBottomSheet();
     this._initKeyboard();
   }
 
@@ -38,17 +41,39 @@ export class StudioUI {
     this.toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  setFocus(target) {
+  setFocus(target, { scroll = true, silent = false } = {}) {
+    if (!FRAME_ORDER.includes(target)) target = 'studio';
+    const prev = this.scene.state.activeFocus;
     this.scene.state.activeFocus = target;
+
     const isFocused = target !== 'studio';
     document.body.classList.toggle('focused', isFocused);
-    const insp = $('#inspector');
-    if (insp) insp.setAttribute('aria-hidden', String(!isFocused));
-    const tag = $('#insp-tag');
-    if (tag && FOCUS_LABELS[target]) tag.textContent = FOCUS_LABELS[target];
-    $$('.insp-pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === target));
+
+    $$('.story-frame').forEach((sec) => sec.classList.toggle('is-active', sec.dataset.frame === target));
     $$('.dock-item[data-focus]').forEach((d) => d.classList.toggle('active', d.dataset.focus === target));
-    this.audio.tone(isFocused ? 520 : 380, 0.08, 'sine', 0.04);
+    $$('.rail-dot[data-focus]').forEach((r) => r.classList.toggle('active', r.dataset.focus === target));
+
+    const idx = FRAME_ORDER.indexOf(target);
+    const cnt = $('#rail-count');
+    if (cnt) cnt.textContent = `${String(idx + 1).padStart(2, '0')}/10`;
+
+    if (scroll) {
+      const targetSec = $(`#frame-${target}`);
+      if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (!silent && prev !== target) {
+      this.audio.tone(isFocused ? 520 : 380, 0.08, 'sine', 0.04);
+    }
+  }
+
+  selectSystem(idx) {
+    if (this._renderSystem) this._renderSystem(idx);
+    $$('[data-sys]').forEach((x) => {
+      const active = parseInt(x.dataset.sys, 10) === idx;
+      x.classList.toggle('active', active);
+      x.setAttribute('aria-selected', String(active));
+    });
+    this.audio.tone(460 + idx * 45, 0.06, 'triangle', 0.04);
   }
 
   setScreenMode(mode) {
@@ -78,6 +103,21 @@ export class StudioUI {
     else if (c === 'projects') h.push('  Scam AI (+SHAP/LIME), Digital Diary, Budget Engine, Library OS');
     else if (c === 'clear') h.length = 0;
     else if (c) h.push(`  Executed "${c}" — try "help"`);
+  }
+
+  _initFrameObserver() {
+    const sections = $$('.story-frame');
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => {
+      let best = null;
+      for (const e of entries) {
+        if (e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
+      }
+      if (best && best.target.dataset.frame) {
+        this.setFocus(best.target.dataset.frame, { scroll: false, silent: true });
+      }
+    }, { threshold: [0.35, 0.6] });
+    sections.forEach((sec) => io.observe(sec));
   }
 
   _makeFaviconUri(light) {
@@ -126,11 +166,10 @@ export class StudioUI {
   _initControls() {
     $$('[data-focus]').forEach((el) => el.addEventListener('click', () => {
       this.narrator.stop();
-      this.setFocus(el.dataset.focus);
+      this.setFocus(el.dataset.focus, { scroll: true });
     }));
-    const reset = $('#reset-view'), back = $('#back-studio');
-    if (reset) reset.addEventListener('click', () => { this.narrator.stop(); this.setFocus('studio'); });
-    if (back) back.addEventListener('click', () => { this.narrator.stop(); this.setFocus('studio'); });
+    const reset = $('#reset-view');
+    if (reset) reset.addEventListener('click', () => { this.narrator.stop(); this.setFocus('studio', { scroll: true }); });
 
     const lampBtn = $('#lamp-btn');
     if (lampBtn) lampBtn.addEventListener('click', () => this.toggleLamp());
@@ -254,11 +293,9 @@ export class StudioUI {
         <div><a class="btn-main" href="${s.repo}" target="_blank" rel="noopener noreferrer">Open Repository ↗</a></div>
       `;
     };
+    this._renderSystem = render;
     $$('[data-sys]').forEach((b) => b.addEventListener('click', () => {
-      const i = parseInt(b.dataset.sys, 10);
-      $$('[data-sys]').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', String(x === b)); });
-      render(i);
-      this.audio.tone(460 + i * 45, 0.06, 'triangle', 0.04);
+      this.selectSystem(parseInt(b.dataset.sys, 10));
     }));
     render(0);
   }
@@ -285,30 +322,13 @@ export class StudioUI {
     if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   }
 
-  _initBottomSheet() {
-    const handle = $('#sheet-handle'), insp = $('#inspector');
-    if (!handle || !insp) return;
-    let sy = 0, swiping = false;
-    handle.addEventListener('touchstart', (e) => { sy = e.touches[0].clientY; swiping = true; }, { passive: true });
-    handle.addEventListener('touchmove', (e) => {
-      if (!swiping) return;
-      insp.style.transform = `translate3d(0, ${Math.max(0, e.touches[0].clientY - sy)}px, 0)`;
-    }, { passive: true });
-    handle.addEventListener('touchend', (e) => {
-      if (!swiping) return;
-      swiping = false;
-      insp.style.transform = '';
-      if (e.changedTouches[0].clientY - sy > 70) { this.narrator.stop(); this.setFocus('studio'); }
-    }, { passive: true });
-  }
-
   _initKeyboard() {
     const lb = $('#lightbox');
     addEventListener('keydown', (e) => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
       if (e.key === 'Escape') {
         if (lb && lb.classList.contains('open')) this._closeLB();
-        else { this.narrator.stop(); this.setFocus('studio'); }
+        else { this.narrator.stop(); this.setFocus('studio', { scroll: true }); }
         return;
       }
       if (lb && lb.classList.contains('open')) {
@@ -331,8 +351,26 @@ export class StudioUI {
         }
         return;
       }
-      const quick = { '0': 'studio', '1': 'monitor', '2': 'hologram', '3': 'server', '4': 'plaque', '5': 'contact' };
-      if (quick[e.key]) { this.narrator.stop(); this.setFocus(quick[e.key]); return; }
+      const quick = { '0': 'studio', '1': 'monitor', '2': 'education', '3': 'hologram', '4': 'xai', '5': 'server', '6': 'backend', '7': 'security', '8': 'plaque', '9': 'contact' };
+      if (quick[e.key]) { this.narrator.stop(); this.setFocus(quick[e.key], { scroll: true }); return; }
+      if (e.key === 'PageDown' || e.key === 'ArrowDown') {
+        const cur = FRAME_ORDER.indexOf(st.activeFocus);
+        if (cur >= 0 && cur < FRAME_ORDER.length - 1) {
+          e.preventDefault();
+          this.narrator.stop();
+          this.setFocus(FRAME_ORDER[cur + 1], { scroll: true });
+        }
+        return;
+      }
+      if (e.key === 'PageUp' || e.key === 'ArrowUp') {
+        const cur = FRAME_ORDER.indexOf(st.activeFocus);
+        if (cur > 0) {
+          e.preventDefault();
+          this.narrator.stop();
+          this.setFocus(FRAME_ORDER[cur - 1], { scroll: true });
+        }
+        return;
+      }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) this.scene.pressRandomKeycap();
     });
   }

@@ -11,7 +11,7 @@
 :root {
   color-scheme: dark;
   --bg: #0b0c10;
-  --panel: rgba(16, 18, 24, 0.84);
+  --panel: rgba(16, 18, 24, 0.82);
   --panel-solid: #12141b;
   --ink: #f5f3ef;
   --ink-2: #b9b8b4;
@@ -22,8 +22,8 @@
   --cyan: #38bdf8;
   --safe: #34d399;
   --danger: #fb7185;
-  --scroll-thumb: rgba(245, 158, 11, 0.38);
-  --scroll-track: rgba(255, 255, 255, 0.03);
+  --scroll-thumb: rgba(245, 158, 11, 0.45);
+  --scroll-track: rgba(255, 255, 255, 0.04);
   --f-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --f-serif: "Instrument Serif", Georgia, serif;
   --f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -44,8 +44,8 @@
   --cyan: #0284c7;
   --safe: #059669;
   --danger: #e11d48;
-  --scroll-thumb: rgba(217, 119, 6, 0.38);
-  --scroll-track: rgba(20, 20, 19, 0.04);
+  --scroll-thumb: rgba(217, 119, 6, 0.45);
+  --scroll-track: rgba(20, 20, 19, 0.05);
 }
 
 * {
@@ -53,17 +53,22 @@
   scrollbar-width: thin;
   scrollbar-color: var(--scroll-thumb) transparent;
 }
-*::-webkit-scrollbar { width: 6px; height: 6px; }
-*::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; margin: 6px; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; margin: 4px; }
 *::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; transition: background-color 0.2s; }
 *::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 *::-webkit-scrollbar-corner { background: transparent; }
 
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
 html, body {
   margin: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--bg);
   color: var(--ink-2);
   font-family: var(--f-sans);
