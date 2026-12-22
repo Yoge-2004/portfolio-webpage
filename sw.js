@@ -3,7 +3,7 @@
    Caches core studio shell and routes offline navigations to ./offline.html
    ========================================================================== */
 
-const CACHE_NAME = 'ym-3dstudio-v9';
+const CACHE_NAME = 'ym-3dstudio-v11';
 const SHELL = [
   './',
   './index.html',

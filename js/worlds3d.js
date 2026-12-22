@@ -104,6 +104,7 @@ const FRAG_SHADER = /* glsl */ `
   uniform float uMix;
   uniform float uFanAngle;
   uniform float uSteamBoost;
+  uniform float uCalc;
   uniform float uMonZoom;
   uniform float uRgbMode;
   uniform float uScanPhase;
@@ -181,6 +182,7 @@ const FRAG_SHADER = /* glsl */ `
       ? sampleCrisp(uTexB, vUv, 0.58)
       : texture2D(uTexB, vUv).rgb;
     vec3 col = colA;
+    vec4 keepScreen = vec4(0.0);
 
     // WORLD 0 · HERO STUDIO DESK: Real MP4 VideoTexture + CAS Sharpening + Pure Luminance-Masked Steam (Zero Oval!) + Real Lamp Bulb OFF!
     if (uWorldId < 0.5) {
@@ -204,9 +206,10 @@ const FRAG_SHADER = /* glsl */ `
 
       // Live 60 FPS real photographic coffee steam ONLY on Stage 1 (unzoomed mug), strictly masked to real bright steam wisps (ZERO oval box!)
       float steamGate = 1.0 - smoothstep(0.01, 0.09, uMonZoom);
+      vec3 steamOff = colB;
       if (steamGate > 0.001) {
-        float maskX = smoothstep(0.525, 0.548, vUv.x) * (1.0 - smoothstep(0.574, 0.592, vUv.x));
-        float maskY = smoothstep(0.414, 0.440, vUv.y) * (1.0 - smoothstep(0.548, 0.590, vUv.y));
+        float maskX = smoothstep(0.515, 0.535, vUv.x) * (1.0 - smoothstep(0.585, 0.602, vUv.x));
+        float maskY = smoothstep(0.392, 0.404, vUv.y) * (1.0 - smoothstep(0.560, 0.605, vUv.y));
         float baseLuma = dot(colA, vec3(0.299, 0.587, 0.114));
         float lumaGate = smoothstep(0.11, 0.24, baseLuma);
         float steamMask = maskX * maskY * lumaGate * steamGate * (1.0 - inMon);
@@ -222,17 +225,20 @@ const FRAG_SHADER = /* glsl */ `
           vec2 uv0 = vUv + vec2(sway0, -p0 * rise) * steamMask;
           vec2 uv1 = vUv + vec2(sway1, -p1 * rise) * steamMask;
           vec3 sA = mix(texture2D(uTexA, uv0).rgb, texture2D(uTexA, uv1).rgb, wBlend);
-          colA = mix(colA, sA, steamMask);
+          float puff = 1.0 + uSteamBoost * 0.30 * (1.0 - wBlend * 0.5);
+          colA = mix(colA, sA * puff, steamMask);
+          vec3 sB = mix(texture2D(uTexB, uv0).rgb, texture2D(uTexB, uv1).rgb, wBlend);
+          steamOff = mix(colB, sB * puff, steamMask);
         }
       }
 
       // Lamp ON/OFF: physically turns OFF glowing tungsten bulb & dims desk/wall across BOTH Stage 1 AND Stage 2!
       float bulbGlow = smoothstep(0.45, 0.85, colA.r) * smoothstep(0.38, 0.78, colA.g);
       vec3 stage2Off = colA * mix(vec3(0.28, 0.34, 0.44), vec3(0.10, 0.12, 0.16), bulbGlow);
-      vec3 dimmedDesk = mix(colB, stage2Off, smoothstep(0.02, 0.22, uMonZoom));
+      vec3 dimmedDesk = mix(steamOff, stage2Off, smoothstep(0.0, 0.02, uMonZoom));
       col = mix(colA, dimmedDesk, m * (1.0 - inMon));
 
-      float lampBreath = (1.0 - uMix) * (1.0 - inMon) * (0.025 * sin(uTime * 1.6) * exp(-dLamp * dLamp * 5.0));
+      float lampBreath = (1.0 - smoothstep(0.02, 0.10, uMonZoom)) * (1.0 - uMix) * (1.0 - inMon) * (0.025 * sin(uTime * 1.6) * exp(-dLamp * dLamp * 5.0));
       col += vec3(1.0, 0.78, 0.45) * max(0.0, lampBreath);
     }
     // WORLD 1 · LTM SOFTWARE ENGINEER: 3 Interactive Ultrawide Screens + 60 FPS Data Pulse + Independent Brass Lamp + Badge Spotlight!
@@ -242,7 +248,7 @@ const FRAG_SHADER = /* glsl */ `
                      * smoothstep(0.465, 0.474, vUv.y) * (1.0 - smoothstep(0.805, 0.814, vUv.y));
       vec3 cA = inLtmMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.15) : colA;
       vec3 cB = inLtmMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.15) : colB;
-      vec3 cC = inLtmMon > 0.02 ? sampleCrisp(uTexC, vUv, 1.15) : texture2D(uTexC, vUv).rgb;
+      vec3 cC = inLtmMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uLtmView, 0.0, 1.0);
       float v2 = clamp(uLtmView - 1.0, 0.0, 1.0);
       col = mix(mix(cA, cB, v1), cC, v2);
@@ -275,7 +281,7 @@ const FRAG_SHADER = /* glsl */ `
                       * smoothstep(0.398, 0.408, vUv.y) * (1.0 - smoothstep(0.852, 0.860, vUv.y));
       vec3 cA = inSuthMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.15) : colA;
       vec3 cB = inSuthMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.15) : colB;
-      vec3 cC = inSuthMon > 0.02 ? sampleCrisp(uTexC, vUv, 1.15) : texture2D(uTexC, vUv).rgb;
+      vec3 cC = inSuthMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uSuthView, 0.0, 1.0);
       float v2 = clamp(uSuthView - 1.0, 0.0, 1.0);
       col = mix(mix(cA, cB, v1), cC, v2);
@@ -308,7 +314,7 @@ const FRAG_SHADER = /* glsl */ `
                       * smoothstep(0.432, 0.442, vUv.y) * (1.0 - smoothstep(0.914, 0.924, vUv.y));
       vec3 cA = inRoboMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.10) : colA;
       vec3 cB = inRoboMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.10) : colB;
-      vec3 cC = inRoboMon > 0.02 ? sampleCrisp(uTexC, vUv, 1.10) : texture2D(uTexC, vUv).rgb;
+      vec3 cC = inRoboMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uRoboView, 0.0, 1.0);
       float v2 = clamp(uRoboView - 1.0, 0.0, 1.0);
       col = mix(mix(cA, cB, v1), cC, v2);
@@ -337,7 +343,7 @@ const FRAG_SHADER = /* glsl */ `
     else if (uWorldId < 4.5) {
       float inEduCert = smoothstep(0.21, 0.24, vUv.x) * (1.0 - smoothstep(0.66, 0.69, vUv.x))
                       * smoothstep(0.09, 0.13, vUv.y) * (1.0 - smoothstep(0.48, 0.52, vUv.y));
-      col = inEduCert > 0.02 ? sampleCrisp(uTexA, vUv, 1.15) : colA;
+      col = inEduCert > 0.02 ? sampleCrisp(uTexA, vUv, 0.35) : colA;
 
       float shimmer = 0.018 * (0.5 + 0.5 * sin(uTime * 1.1 + vUv.x * 5.0)) * inEduCert;
       col += vec3(1.0, 0.88, 0.62) * shimmer;
@@ -393,11 +399,27 @@ const FRAG_SHADER = /* glsl */ `
                   * smoothstep(0.40, 0.44, vUv.y) * (1.0 - smoothstep(0.74, 0.78, vUv.y));
       col = mix(colA, colB, clamp(uMix * (1.0 - pMask) + uPhoneAwake * pMask, 0.0, 1.0));
       float imgY = 1.0 - vUv.y;
-      float scanPos = 0.18 + uScanPhase * 0.66;
-      float sweepFade = sin(clamp(uScanPhase, 0.0, 1.0) * 3.14159);
-      float bar = exp(-pow((imgY - scanPos) / 0.015, 2.0)) * smoothstep(0.10, 0.16, vUv.x) * (1.0 - smoothstep(0.35, 0.42, vUv.x));
-      float idleBar = exp(-pow((imgY - (0.36 + 0.06 * sin(uTime * 1.4))) / 0.022, 2.0)) * smoothstep(0.11, 0.16, vUv.x) * (1.0 - smoothstep(0.34, 0.40, vUv.x));
-      col += vec3(0.14, 0.82, 1.0) * (bar * sweepFade * 0.52 + idleBar * 0.045);
+      vec2 ip = vec2(vUv.x, imgY) * vec2(960.0, 540.0);
+      // frozen beam baked into the photo
+      vec2 b0 = vec2(182.0, 395.0), bd = vec2(365.0, 337.0) - b0;
+      float bh = clamp(dot(ip - b0, bd) / dot(bd, bd), 0.0, 1.0);
+      float baked = 1.0 - smoothstep(5.0, 13.0, length(ip - b0 - bd * bh));
+      col = mix(col, vec3(col.r) * vec3(1.0, 1.03, 1.07), baked);
+      // moving beam: sweeps from the back of the glass to the front
+      float st = uScanPhase > 0.001 ? uScanPhase : 0.5 + 0.42 * sin(uTime * 0.9);
+      vec2 sa = mix(vec2(140.0, 340.0), vec2(266.0, 450.0), st);
+      vec2 sd = mix(vec2(292.0, 294.0), vec2(440.0, 387.0), st) - sa;
+      float sh = clamp(dot(ip - sa, sd) / dot(sd, sd), 0.0, 1.0);
+      float sdist = length(ip - sa - sd * sh);
+      float beam = exp(-sdist * sdist / 6.0) + 0.25 * exp(-sdist * sdist / 120.0);
+      col += vec3(0.14, 0.82, 1.0) * beam * (uScanPhase > 0.001 ? 0.75 : 0.30);
+      // GST calculator: LCD lights up and keys ripple
+      if (uCalc > 0.001) {
+        float lcd = exp(-pow((ip.x - 514.0) / 30.0, 2.0) - pow((ip.y - 328.0) / 8.0, 2.0));
+        float keys = exp(-pow((ip.x - 560.0) / 55.0, 2.0) - pow((ip.y - 362.0) / 26.0, 2.0));
+        float wave = 0.5 + 0.5 * sin(ip.x * 0.16 - uTime * 14.0);
+        col += vec3(0.35, 1.0, 0.55) * uCalc * (lcd * 0.55 + keys * wave * 0.16);
+      }
       // Extra crisp OLED glow on Android phone when awake
       col += vec3(0.10, 0.78, 0.52) * pMask * uPhoneAwake * 0.06;
     }
@@ -417,8 +439,8 @@ const FRAG_SHADER = /* glsl */ `
     else {
       float inPhone = smoothstep(0.648, 0.656, vUv.x) * (1.0 - smoothstep(0.706, 0.714, vUv.x))
                     * smoothstep(0.262, 0.274, vUv.y) * (1.0 - smoothstep(0.422, 0.434, vUv.y));
-      colA = sampleCrisp(uTexA, vUv, inPhone > 0.02 ? 0.95 : 0.35);
-      colB = sampleCrisp(uTexB, vUv, inPhone > 0.02 ? 1.05 : 0.35);
+      colA = sampleCrisp(uTexA, vUv, inPhone > 0.02 ? 0.40 : 0.35);
+      colB = sampleCrisp(uTexB, vUv, inPhone > 0.02 ? 0.45 : 0.35);
       float dPhone = length((vUv - vec2(0.68, 0.35)) * vec2(1.6, 1.0));
       float m = smoothstep(0.0, 1.0, uMix * 1.3 - dPhone * 0.28);
       col = mix(colA, colB, m);
@@ -428,6 +450,7 @@ const FRAG_SHADER = /* glsl */ `
       }
       float sconce = (0.022 * (0.5 + 0.5 * sin(uTime * 1.3))) * smoothstep(0.45, 0.85, vUv.y);
       col += vec3(1.0, 0.82, 0.52) * sconce;
+      keepScreen = vec4(mix(colA, colB, m), inPhone);
     }
 
     // Real-time cursor specular sheen modulated by 3D depth relief
@@ -452,6 +475,7 @@ const FRAG_SHADER = /* glsl */ `
 
     // Daylight / Night studio exposure shift
     col = mix(col * uExposure, col * vec3(1.18, 1.16, 1.12) + vec3(0.04, 0.035, 0.03), uDaylight);
+    col = mix(col, keepScreen.rgb, keepScreen.a);
     gl_FragColor = vec4(col, clamp(uWorldAlpha, 0.0, 1.0));
   }
 `;
@@ -617,7 +641,8 @@ export class MultiWorld3D {
     if (minDim <= 260) return '240p';
     if (minDim <= 300 && effW < 520) return '480p';
     if (minDim <= 350 && effW < 640) return '720p';
-    if (effW >= 2200) return '4k';
+    const longSide = Math.round(Math.max(window.innerWidth, window.innerHeight) * dpr);
+    if (longSide >= 1600 && !(conn && conn.saveData)) return '4k';
     return '1080p';
   }
 
@@ -667,6 +692,8 @@ export class MultiWorld3D {
     } else if (tier === '4k') {
       dpr = Math.min(3.0, Math.max(nativeDpr, 2160 / Math.max(h, 1)));
     }
+    // Auto mode keeps 4K textures but does not force a 4K render buffer
+    if (this.qualityPref === 'auto' && tier === '4k') dpr = Math.min(nativeDpr, 2);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     const sharp = tier === '4k' ? 1.15 : (tier === '1080p' ? 1.0 : 0.82);
@@ -755,6 +782,7 @@ export class MultiWorld3D {
       uMix: { value: this.currMix[key] || 0.0 },
       uFanAngle: { value: 0.0 },
       uSteamBoost: { value: 0.0 },
+      uCalc: { value: 0.0 },
       uMonZoom: { value: 0.0 },
       uRgbMode: { value: 0.0 },
       uScanPhase: { value: 0.0 },
@@ -810,7 +838,7 @@ export class MultiWorld3D {
       const tex = this._loadCertTex(this.certSrcs[s.idx]);
       const art = new THREE.Mesh(
         new THREE.PlaneGeometry(fw - 0.045, fh - 0.045),
-        new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: 0.26, roughness: 0.32 })
+        new THREE.MeshBasicMaterial({ map: tex, color: '#cfc8ba' })
       );
       art.position.z = 0.018;
       art.userData.certIdx = s.idx;
@@ -865,7 +893,8 @@ export class MultiWorld3D {
       this._projVec.copy(vec).project(this.camera);
       const x = (this._projVec.x * 0.5 + 0.5) * w;
       const y = (-this._projVec.y * 0.5 + 0.5) * h;
-      const inBounds = this._projVec.z < 1 && x > 20 && x < w - 20 && y > 56 && y < h - 50;
+      const zoomedAway = this.activeKey === 'hero' && this.monScroll > 0.12;
+      const inBounds = !zoomedAway && this._projVec.z < 1 && x > 20 && x < w - 20 && y > 56 && y < h - 50;
       el.style.display = inBounds ? 'inline-flex' : 'none';
       if (inBounds) {
         const halfW = Math.min((el.offsetWidth || 80) * 0.5, w * 0.45);
@@ -1264,6 +1293,7 @@ export class MultiWorld3D {
   setVaultUnlocked(ok) { this.targetMix.vault = ok ? 1.0 : 0.0; }
   setMuseumPhoneAwake(on) { this.targetMix.museum = on ? 1.0 : 0.0; }
   burstSteam() { this.steamBoost = 1.0; }
+  pulseCalc() { this.calcPulse = 1.0; }
 
   scrubActiveVideo(norm01) {
     const k = this.activeKey;
@@ -1450,6 +1480,7 @@ export class MultiWorld3D {
     this.smoothPointer.x += (this.pointer.x - this.smoothPointer.x) * Math.min(1, rawDt * 5.0);
     this.smoothPointer.y += (this.pointer.y - this.smoothPointer.y) * Math.min(1, rawDt * 5.0);
     this.spotAmt += (this.spotTargetAmt - this.spotAmt) * Math.min(1, rawDt * 6.5);
+    if (this.calcPulse > 0) this.calcPulse = Math.max(0, this.calcPulse - rawDt * 0.4);
     if (this.steamBoost > 0) this.steamBoost = Math.max(0, this.steamBoost - rawDt * 0.45);
     this.ltmViewCurr += (this.ltmViewTarget - this.ltmViewCurr) * Math.min(1, rawDt * 7.5);
     this.ltmLampCurr += (this.ltmLampOff - this.ltmLampCurr) * Math.min(1, rawDt * 6.0);
@@ -1478,6 +1509,7 @@ export class MultiWorld3D {
       u.uTime.value = t;
       u.uFanAngle.value = this.fanAngle;
       u.uSteamBoost.value = this.steamBoost;
+      u.uCalc.value = this.calcPulse || 0;
       u.uMonZoom.value = this.monScroll;
       u.uScanPhase.value = this.ocrScanPhase;
       u.uLtmView.value = this.ltmViewCurr;

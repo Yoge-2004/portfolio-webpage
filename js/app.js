@@ -3,7 +3,7 @@
    Cinema Focus Zoom + Auto-Tour + Generative Studio Ambience + Discovery HUD
    ========================================================================== */
 
-import { PROFILE, CERTIFICATES, DEGREE_CERT_SRC, WORLD_MEDIA, NARRATION_TRACKS, NARRATION_GUIDES } from './data.js';
+import { OCR_SAMPLES, PROFILE, CERTIFICATES, DEGREE_CERT_SRC, WORLD_MEDIA, NARRATION_TRACKS, NARRATION_GUIDES } from './data.js';
 import { StudioAudio } from './audio.js';
 import { MultiWorld3D } from './worlds3d.js';
 import { initWorkbench } from './workbench.js';
@@ -302,6 +302,8 @@ function handleRealObjectAction(id) {
     const cur = document.querySelector('[data-ocr].active')?.dataset.ocr || 'cloud';
     const taxNote = cur === 'coffee' ? 'CGST 2.5% + SGST 2.5% (5% GST)' : 'CGST 9% + SGST 9% (18% GST)';
     toast(`Multi-Tax GST Calculator · ${taxNote} Verified`);
+    worlds3d.pulseCalc();
+    showReceipt(cur);
     return;
   }
 
@@ -1027,3 +1029,19 @@ document.querySelector('a[href="#world-ltm"]')?.addEventListener('click', (e) =>
     }, { passive: true });
   }
 })();
+
+// Readable receipt with the GST split, shown when the calculator is pressed
+function showReceipt(key) {
+  const r = OCR_SAMPLES[key];
+  if (!r) return;
+  document.getElementById('gst-card')?.remove();
+  const card = document.createElement('div');
+  card.id = 'gst-card';
+  card.setAttribute('role', 'status');
+  card.style.cssText = 'position:fixed;right:16px;bottom:96px;z-index:60;width:min(300px,calc(100vw - 32px));padding:16px;border-radius:12px;background:#f7f4ec;color:#14161c;font:14px/1.7 ui-monospace,monospace;box-shadow:0 12px 40px #0009;cursor:pointer';
+  const row = ([a, b]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span>${a}</span><span>${b}</span></div>`;
+  card.innerHTML = `<b>${r.merchant}</b><div>${r.date}</div><hr>${r.items.map(row).join('')}<hr><b>${row(['Total', r.total])}</b>`;
+  card.onclick = () => card.remove();
+  document.body.appendChild(card);
+  setTimeout(() => card.remove(), 7000);
+}
