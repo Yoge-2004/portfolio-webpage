@@ -1,507 +1,569 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Yogeshwaran Muthuraman — Software Engineer at LTM &amp; Applied ML Researcher</title>
-  <meta name="description" content="Interactive 6-frame 3D developer studio portfolio of Yogeshwaran Muthuraman — Software Engineer at LTM (formerly Sutherland &amp; Robowaves), B.E. CSE (CGPA 9.40/10), and ICISD’26 published Applied ML Researcher in Chennai, India.">
-  <meta name="keywords" content="Yogeshwaran Muthuraman, Software Engineer, LTM, Sutherland, Applied ML Researcher, ICISD'26, DistilBERT, Isolation Forest, SHAP, LIME, Java 25, Spring Boot, FastAPI, Three.js 3D Portfolio, Chennai">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Yogeshwaran Muthuraman — 9-World Interactive 3D Developer Portfolio</title>
+  <meta name="description" content="Yogeshwaran Muthuraman — Software Engineer at LTM, B.E. CSE (9.40 CGPA, Anna University), ICISD'26 Published Researcher. Explore 9 interactive Three.js 3D worlds with live AI, FinTech OCR, and security labs.">
   <meta name="author" content="Yogeshwaran Muthuraman">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="keywords" content="Yogeshwaran Muthuraman, Software Engineer, LTM, Java 27, Spring Boot, Python, FastAPI, PyTorch, Three.js, WebGL, React Native, Portfolio, Chennai, Anna University, JobGuard, ExpenseTracker">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Yogeshwaran 3D Studio">
   <link rel="canonical" href="https://yoge-2004.github.io/portfolio-webpage/">
-  <meta name="theme-color" content="#0b0c10" id="meta-theme">
-  <meta name="msapplication-TileColor" content="#0b0c10" id="meta-tile">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="meta-apple-bar">
-  <meta name="apple-mobile-web-app-title" content="YM Studio">
 
-  <!-- Open Graph / Social -->
+  <!-- Browser Tab, Address Bar & Mobile Status Bar Colors -->
+  <meta name="theme-color" content="#090b10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#090b10" media="(prefers-color-scheme: light)">
+  <meta name="msapplication-TileColor" content="#090b10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yogeshwaran 3D">
+
+  <!-- Open Graph / LinkedIn / WhatsApp / Discord Rich Previews -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Yogeshwaran Muthuraman">
+  <meta property="og:site_name" content="Yogeshwaran Muthuraman — 3D Studio">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Yogeshwaran Muthuraman — Interactive 3D Developer Studio">
-  <meta property="og:description" content="Software Engineer at LTM &amp; ICISD’26 Published Applied ML Researcher. Explore a 6-frame voice-narrated 3D studio with live AI fraud detection and 4 core engineering systems.">
   <meta property="og:url" content="https://yoge-2004.github.io/portfolio-webpage/">
-  <meta property="og:image" content="https://yoge-2004.github.io/portfolio-webpage/assets/img/social-card.png">
+  <meta property="og:title" content="Yogeshwaran Muthuraman — 9-World Interactive 3D Developer Portfolio">
+  <meta property="og:description" content="Software Engineer at LTM · B.E. CSE (9.40 CGPA) · ICISD'26 Researcher. Explore 9 interactive Three.js 3D worlds with live Fraud AI, FinTech OCR, and Vault labs.">
+  <meta property="og:image" content="https://yoge-2004.github.io/portfolio-webpage/assets/og-preview.jpg">
+  <meta property="og:image:secure_url" content="https://yoge-2004.github.io/portfolio-webpage/assets/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yogeshwaran Muthuraman — Interactive 3D Developer Studio Portfolio">
+  <meta property="og:image:alt" content="Yogeshwaran Muthuraman 3D Architect Studio Desk showing Studio Display KPIs">
 
-  <!-- Twitter / X Card -->
+  <!-- Twitter / X Large Summary Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yogeshwaran Muthuraman — Interactive 3D Developer Studio">
-  <meta name="twitter:description" content="Software Engineer at LTM &amp; ICISD’26 Applied ML Researcher. 6-frame voice-narrated 3D developer studio built with Three.js, Java 25, Spring Boot, FastAPI &amp; DistilBERT.">
-  <meta name="twitter:image" content="https://yoge-2004.github.io/portfolio-webpage/assets/img/social-card.png">
+  <meta name="twitter:title" content="Yogeshwaran Muthuraman — 9-World Interactive 3D Portfolio">
+  <meta name="twitter:description" content="Software Engineer at LTM · B.E. CSE (9.40 CGPA) · ICISD'26 Researcher. Explore 9 interactive Three.js 3D worlds with live engineering labs.">
+  <meta name="twitter:image" content="https://yoge-2004.github.io/portfolio-webpage/assets/og-preview.jpg">
+  <meta name="twitter:image:alt" content="Yogeshwaran Muthuraman 3D Architect Studio Desk Portfolio">
 
-  <!-- Icons, Manifest & Font Preloads -->
-  <link rel="icon" id="dynamic-favicon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-serif-400i.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Icons & Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
 
-  <!-- Schema.org JSON-LD Structured Data -->
+  <!-- Structured Data (Schema.org Person + WebSite) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://yoge-2004.github.io/portfolio-webpage/#person",
         "name": "Yogeshwaran Muthuraman",
-        "jobTitle": "Software Engineer & Applied ML Researcher",
         "url": "https://yoge-2004.github.io/portfolio-webpage/",
         "email": "mailto:yogeshwaranmuthuraman56@gmail.com",
-        "sameAs": ["https://github.com/Yoge-2004"],
+        "jobTitle": "Software Engineer",
         "worksFor": { "@type": "Organization", "name": "LTM" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Panimalar Engineering College, Chennai" },
-        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
-        "knowsAbout": ["Java 25", "Spring Boot 3", "Python", "FastAPI", "DistilBERT", "Isolation Forest", "SHAP", "LIME", "Machine Learning", "Natural Language Processing", "MySQL", "PostgreSQL", "Three.js", "WebGL"]
-      },
-      {
-        "@type": "ScholarlyArticle",
-        "headline": "Fake Job Posting and Online Recruitment Scam Detection Utilizing Machine Learning and Advanced Natural Language Processing Techniques",
-        "author": { "@id": "https://yoge-2004.github.io/portfolio-webpage/#person" },
-        "datePublished": "2026-04-06",
-        "isPartOf": { "@type": "Event", "name": "International Conference on Intelligent Systems and Digital Transformation (ICISD'26)" },
-        "identifier": "ICISD26-408"
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Panimalar Engineering College, Chennai City Campus" },
+          { "@type": "CollegeOrUniversity", "name": "Anna University" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Yoge-2004"
+        ],
+        "knowsAbout": ["Java 27", "Spring Boot", "Python", "FastAPI", "PyTorch", "Three.js", "WebGL", "React Native", "PostgreSQL"]
       },
       {
         "@type": "WebSite",
-        "name": "Yogeshwaran Muthuraman — 3D Developer Studio",
+        "name": "Yogeshwaran Muthuraman — 9-World Interactive 3D Developer Portfolio",
         "url": "https://yoge-2004.github.io/portfolio-webpage/",
-        "author": { "@id": "https://yoge-2004.github.io/portfolio-webpage/#person" }
+        "author": { "@type": "Person", "name": "Yogeshwaran Muthuraman" }
       }
     ]
   }
   </script>
 
-  <script>
-    (function () {
-      var r = document.documentElement, t = 'dark';
-      try {
-        var s = localStorage.getItem('ym-studio-theme');
-        if (s === 'light' || s === 'dark') t = s;
-      } catch (e) {}
-      r.setAttribute('data-theme', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="./css/studio3d.css">
 </head>
 <body>
-  <!-- GPU Precision Studio Cursor -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span id="cursor-lbl"></span></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Full-Viewport Interactive 6-Stage 3D Canvas -->
-  <canvas id="studio-canvas" aria-label="Interactive 6-frame 3D developer studio"></canvas>
+  <!-- Fixed Full-Viewport Three.js WebGL 6-World Engine -->
+  <canvas id="studio-canvas" aria-label="Interactive 9-world Three.js 3D developer portfolio"></canvas>
 
-  <!-- World-Space 3D Projected Hotspot Pins (Visible on Frame 00 Hero Desk) -->
-  <div class="hotspots" id="hotspots" aria-label="Interactive 3D objects">
-    <button class="pin" type="button" data-focus="monitor" id="pin-monitor"><span class="pin-dot"></span><span class="pin-lbl"><b>01</b> Monitor · Career &amp; LTM</span></button>
-    <button class="pin" type="button" data-focus="hologram" id="pin-hologram"><span class="pin-dot"></span><span class="pin-lbl"><b>02</b> AI Core · ICISD’26 Lab</span></button>
-    <button class="pin" type="button" data-focus="server" id="pin-server"><span class="pin-dot"></span><span class="pin-lbl"><b>03</b> Server · 4 Systems</span></button>
-    <button class="pin" type="button" data-focus="plaque" id="pin-plaque"><span class="pin-dot"></span><span class="pin-lbl"><b>04</b> Gallery · Credentials</span></button>
-    <button class="pin" type="button" data-focus="contact" id="pin-contact"><span class="pin-dot"></span><span class="pin-lbl"><b>05</b> Beacon · Contact</span></button>
-  </div>
+  <!-- 3D-Projected Interactive Real-Object Hotspots -->
+  <div class="world-pins" id="world-pins" aria-label="Interactive 3D Objects"></div>
 
-  <!-- Minimal Studio Top Bar -->
-  <header class="studio-bar">
-    <button class="studio-brand" id="reset-view" type="button" title="Jump to Frame 00 Studio Overview">
-      <span class="brand-led"></span>
-      <strong>Yogeshwaran</strong>
-      <span class="mono sep">LTM · Applied ML · 9.40 CGPA</span>
-    </button>
-
-    <div class="studio-tools">
-      <span class="mono studio-clock" id="studio-clock">IST --:--</span>
-      <button class="tool-btn" id="sensor-btn" type="button" aria-pressed="false" title="Enable Gyroscope &amp; Motion Sensors">
-        <span class="mono" id="sensor-lbl">Sensors</span>
-      </button>
-      <button class="tool-btn hide-sm" id="sound-btn" type="button" aria-pressed="false" title="Toggle tactile studio audio SFX">
-        <span class="mono" id="sound-lbl">SFX Off</span>
-      </button>
-      <button class="tool-btn hide-sm" id="orbit-btn" type="button" aria-pressed="false" title="Toggle slow studio turntable orbit">
-        <span class="mono" id="orbit-lbl">Auto-Orbit</span>
-      </button>
-      <button class="tool-btn" id="lamp-btn" type="button" aria-pressed="true" title="Toggle 3D Desk Lamp">
-        <span class="mono" id="lamp-lbl">Lamp</span>
-      </button>
-      <button class="tool-btn" id="theme-btn" type="button" aria-pressed="false" title="Switch Midnight / Daylight Studio">
-        <span class="mono" id="theme-lbl">Day</span>
-      </button>
-      <a class="tool-btn tool-btn--hi" href="assets/docs/resume.pdf" download>
-        <span class="mono">Résumé ↗</span>
+<!-- Minimal Top HUD -->
+  <header class="hud-top">
+    <div class="hud-group">
+      <a class="pill" href="#world-hero">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Yogeshwaran</span>
+        <span class="mono muted pill--hide-sm" style="font-size:11px;">LTM · 9.40 CGPA</span>
+        <span class="mono accent pill--hide-sm" id="hud-disc" style="font-size:11px;">0/9 Explored</span>
       </a>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="pill mono" id="vid-qual" title="Adaptive Display Resolution (Auto / 4K / 1080p / 720p / 480p / 320p / 240p / 144p)">Auto · 1080P</button>
+      <button type="button" class="pill" id="hud-narrate" title="Toggle Studio Voice Narration for Each 3D World (N)">Narrate</button>
+      <button type="button" class="pill active" id="hud-lamp" title="Toggle 3D Studio Lamp (L)">Lamp: On</button>
+      <button type="button" class="pill pill--hide-sm" id="hud-day" title="Toggle Morning Daylight (D)">Daylight</button>
+      <button type="button" class="pill pill--hide-sm" id="hud-tour" title="Hands-Free 9-World Narrated Cinematic Tour (T)">Auto-Tour</button>
+      <button type="button" class="pill pill--hide-sm" id="hud-audio" title="Toggle Generative Lo-Fi Studio Ambience">Audio</button>
+      <button type="button" class="pill" id="hud-cinema" title="Hide Panels for 100% Full-Screen 3D Video (C)">Cinema</button>
+      <button type="button" class="pill" id="hud-orbit" title="Drag & Zoom Current 3D World Freely">3D Orbit</button>
+      <a class="pill pill--hi" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button type="button" class="pill mob-menu-btn" id="hud-menu-btn" aria-label="Toggle Studio Controls" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
     </div>
   </header>
 
-  <!-- Right-Side Vertical 10-Frame Storyboard Rail -->
-  <aside class="frame-rail" aria-label="10-frame section navigation">
-    <button class="rail-dot active" type="button" data-focus="studio" title="Frame 00 · Studio Desk" aria-label="Frame 00 Studio"></button>
-    <button class="rail-dot" type="button" data-focus="monitor" title="Frame 01 · Career &amp; LTM" aria-label="Frame 01 Career"></button>
-    <button class="rail-dot" type="button" data-focus="education" title="Frame 02 · Education Astrolabe" aria-label="Frame 02 Education"></button>
-    <button class="rail-dot" type="button" data-focus="hologram" title="Frame 03 · ICISD'26 AI Lab" aria-label="Frame 03 AI Lab"></button>
-    <button class="rail-dot" type="button" data-focus="xai" title="Frame 04 · SHAP/LIME XAI Prism" aria-label="Frame 04 XAI Prism"></button>
-    <button class="rail-dot" type="button" data-focus="server" title="Frame 05 · 4 Core Systems" aria-label="Frame 05 Systems"></button>
-    <button class="rail-dot" type="button" data-focus="backend" title="Frame 06 · Java 25 ACID Engine" aria-label="Frame 06 Java Engine"></button>
-    <button class="rail-dot" type="button" data-focus="security" title="Frame 07 · Zero-XSS FastAPI Vault" aria-label="Frame 07 Security Vault"></button>
-    <button class="rail-dot" type="button" data-focus="plaque" title="Frame 08 · Award Gallery" aria-label="Frame 08 Gallery"></button>
-    <button class="rail-dot" type="button" data-focus="contact" title="Frame 09 · Chennai Beacon" aria-label="Frame 09 Contact"></button>
-    <span class="rail-count" id="rail-count">01/10</span>
-  </aside>
-
-  <!-- Cinematic Video-Style Narrator Subtitle HUD -->
-  <aside class="narrator-hud" id="narrator-hud" aria-live="polite" aria-label="Voice narration subtitles">
-    <div class="narr-top">
-      <span class="narr-state mono">
-        <span class="narr-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="narr-chapter">00 / WELCOME</span>
-      </span>
-      <div class="narr-controls">
-        <button class="chip" id="narr-mute" type="button">Voice On</button>
-        <button class="chip" id="narr-next" type="button">Next →</button>
-        <button class="chip" id="narr-stop" type="button">Stop</button>
-      </div>
-    </div>
-    <p class="narr-text" id="narr-subtitle"></p>
-    <div class="narr-progress"><i id="narr-progress"></i></div>
-  </aside>
-
-  <!-- 6 Dedicated Full-Viewport Interactive 3D Frames -->
-  <main class="frame-track" id="frame-track">
-    <!-- FRAME 00: Hero 3D Developer Studio Desk -->
-    <section class="story-frame story-frame--hero is-active" id="frame-studio" data-frame="studio">
-      <div class="studio-intro" id="studio-intro">
-        <p class="mono accent">FRAME 00 / 10 · 3D DEVELOPER WORKSTATION // CHENNAI</p>
-        <h1>Software Engineer <em>&amp; Applied ML Researcher.</em></h1>
-        <p class="intro-sub">Scroll to travel across 10 dedicated 3D exhibition frames · Drag to orbit · Click <strong>▶ Narrate Tour</strong> for a voiced walkthrough.</p>
-        <button class="scroll-cue mono" type="button" data-focus="monitor">↓ Enter Frame 01 · Career &amp; LTM</button>
-      </div>
-    </section>
-
-    <!-- FRAME 01: Career & Education Monolith Stage -->
-    <section class="story-frame" id="frame-monitor" data-frame="monitor">
-      <div class="frame-badge mono"><i></i><span>FRAME 01 / 10 · CAREER MONOLITH STAGE</span></div>
-      <div class="frame-card">
-        <h2>Career &amp; <em>Education</em></h2>
-        <div class="screen-switcher">
-          <span class="mono">3D Monitor Display:</span>
-          <div class="chip-bar" role="group" aria-label="3D monitor display mode">
-            <button class="chip active" type="button" data-screen="ide">Telemetry IDE</button>
-            <button class="chip" type="button" data-screen="terminal">Live Terminal</button>
-            <button class="chip" type="button" data-screen="matrix">Neural Matrix</button>
-          </div>
-          <div class="term-quick" id="term-quick" aria-label="Quick terminal commands">
-            <button class="q-cmd mono" type="button" data-term="career">career</button>
-            <button class="q-cmd mono" type="button" data-term="cgpa">cgpa</button>
-            <button class="q-cmd mono" type="button" data-term="projects">projects</button>
-            <button class="q-cmd mono" type="button" data-term="clear">clear</button>
-          </div>
-        </div>
-        <div class="stack-cards">
-          <article class="mini-card mini-card--live">
-            <div class="mc-top"><span class="live-badge mono">Current · Oct 2026 — Present</span></div>
-            <h3>LTM — Software Engineer</h3>
-            <p>Engineering resilient enterprise software systems, backend services, and scalable production modules.</p>
-          </article>
-          <article class="mini-card">
-            <div class="mc-top"><span class="mono">May 2026 — Oct 2026</span></div>
-            <h3>Sutherland — Software &amp; Technical Operations</h3>
-            <p>Executed high-velocity enterprise workflows, technical diagnostics, and production process optimization.</p>
-          </article>
-          <article class="mini-card">
-            <div class="mc-top"><span class="mono">Jun 2025 — Aug 2025 · Internship</span></div>
-            <h3>Robowaves — Java Developer Intern</h3>
-            <p>Built a native Library Management System in Java, JavaFX, and MySQL with RBAC and automated audit reporting.</p>
-          </article>
-          <article class="mini-card mini-card--edu">
-            <div class="edu-flex">
-              <div>
-                <span class="mono accent">B.E. Computer Science · 2022–2026</span>
-                <h3>Panimalar Engineering College</h3>
-                <p>HSC 91% · SSLC 90% (Nav Bharath Vidyalaya)</p>
-              </div>
-              <div class="cgpa-chip"><strong>9.40</strong><span class="mono">CGPA</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- FRAME 02: Academic Foundation (Double-Helix & Brass Astrolabe) -->
-    <section class="story-frame" id="frame-education" data-frame="education">
-      <div class="frame-badge mono"><i></i><span>FRAME 02 / 10 · ACADEMIC ASTROLABE</span></div>
-      <div class="frame-card">
-        <h2>Academic <em>Foundation</em></h2>
-        <p class="pane-desc">Four years of Computer Science fundamentals, algorithms, database internals, and applied machine learning in Chennai.</p>
-        <div class="stack-cards">
-          <article class="mini-card mini-card--live">
-            <div class="edu-flex">
-              <div>
-                <span class="live-badge mono">B.E. CSE · 2022 — 2026</span>
-                <h3>Panimalar Engineering College</h3>
-                <p>Focused on Distributed Backends, Relational ACID Systems, NLP &amp; Deep Learning.</p>
-              </div>
-              <div class="cgpa-chip"><strong>9.40</strong><span class="mono">CGPA</span></div>
-            </div>
-          </article>
-          <article class="mini-card">
-            <div class="edu-flex">
-              <div>
-                <span class="mono accent">Higher Secondary · 2021 — 2022</span>
-                <h3>Nav Bharath Vidyalaya (HSC)</h3>
-                <p>Mathematics, Physics &amp; Computer Science track.</p>
-              </div>
-              <div class="cgpa-chip"><strong>91%</strong><span class="mono">HSC</span></div>
-            </div>
-          </article>
-          <article class="mini-card">
-            <div class="edu-flex">
-              <div>
-                <span class="mono">Secondary · 2019 — 2020</span>
-                <h3>Nav Bharath Vidyalaya (SSLC)</h3>
-                <p>Foundational STEM distinction.</p>
-              </div>
-              <div class="cgpa-chip"><strong>90%</strong><span class="mono">SSLC</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FRAME 03: ICISD'26 Applied ML Neural Chamber -->
-    <section class="story-frame" id="frame-hologram" data-frame="hologram">
-      <div class="frame-badge mono"><i></i><span>FRAME 03 / 10 · ICISD’26 NEURAL CHAMBER</span></div>
-      <div class="frame-card">
-        <h2>ICISD’26 <em>Fraud Analyzer</em></h2>
-        <p class="pane-desc">Paper <strong>ICISD26-408</strong> (SRM Vadapalani, Apr 2026) — DistilBERT + Isolation Forest + Stacking Ensemble with <strong>SHAP &amp; LIME</strong> explainability, validated at <strong>99% Accuracy</strong> and <strong>99.99% ROC-AUC</strong>.</p>
-        <div class="chip-bar" role="group" aria-label="Sample postings">
-          <button class="chip active" type="button" data-preset="scam">Scam Bait</button>
-          <button class="chip" type="button" data-preset="legit">Verified Role</button>
-          <button class="chip" type="button" data-preset="fee">Fee Trap</button>
-        </div>
-        <label class="sr-only" for="ai-input">Job posting text</label>
-        <textarea class="ai-input" id="ai-input" rows="3" spellcheck="false">URGENT: Entry-Level Remote Data Verification Assistant. Earn $4,500/week! No technical interview or previous experience needed. Message Telegram @fast_onboard_support to receive your home-office equipment check immediately.</textarea>
-        <div class="ai-bar">
-          <button class="btn-main" id="ai-run" type="button">Analyze Signals</button>
-          <span class="risk-pill is-high mono" id="ai-verdict">HIGH RISK · SCAM</span>
-        </div>
-        <div class="ai-out" id="ai-out" aria-live="polite"></div>
-        <div class="ai-meters">
-          <div>
-            <div class="m-row"><span class="mono">DistilBERT Risk</span><strong id="v-bert">99.4%</strong></div>
-            <div class="m-bar"><i id="b-bert" style="width:99.4%"></i></div>
-          </div>
-          <div>
-            <div class="m-row"><span class="mono">Isolation Forest</span><strong id="v-iso">0.982</strong></div>
-            <div class="m-bar"><i id="b-iso" style="width:98.2%"></i></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- FRAME 04: Explainable AI (SHAP & LIME Attribution Prism) -->
-    <section class="story-frame" id="frame-xai" data-frame="xai">
-      <div class="frame-badge mono"><i></i><span>FRAME 04 / 10 · SHAP &amp; LIME XAI PRISM</span></div>
-      <div class="frame-card">
-        <h2>Explainable AI <em>Attribution</em></h2>
-        <p class="pane-desc">Black-box fraud scores aren’t enough for recruitment moderation. Every ICISD’26 alert is decomposed into human-auditable <strong>SHAP</strong> and <strong>LIME</strong> feature weights.</p>
-        <div class="sys-kpis">
-          <div><strong>95:5</strong><span class="mono">EMSCAD Skew</span></div>
-          <div><strong>99.00</strong><span class="mono">F1-Score</span></div>
-          <div><strong>Docker</strong><span class="mono">Webhook Ready</span></div>
-        </div>
-        <div class="stack-cards">
-          <article class="mini-card">
-            <span class="mono accent">Stage 01 · DistilBERT Transformer</span>
-            <h3>Contextual Semantic Embeddings</h3>
-            <p>Captures subtle coercive phrasing, unrealistic salary promises, and off-platform redirection intent.</p>
-          </article>
-          <article class="mini-card">
-            <span class="mono accent">Stage 02 · Isolation Forest + Stacking</span>
-            <h3>Unsupervised Anomaly Fusion</h3>
-            <p>Flags rare outlier scam structures even under severe 95:5 class imbalance without overfitting.</p>
-          </article>
-          <article class="mini-card mini-card--live">
-            <span class="live-badge mono">Stage 03 · SHAP &amp; LIME Vectors</span>
-            <h3>Token-Level Audit Transparency</h3>
-            <p>Generates per-token risk attributions and fires real-time webhook alerts inside containerized deployments.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FRAME 05: Four Core Systems Architecture Bay -->
-    <section class="story-frame" id="frame-server" data-frame="server">
-      <div class="frame-badge mono"><i></i><span>FRAME 05 / 10 · 4-BLADE ARCHITECTURE BAY</span></div>
-      <div class="frame-card">
-        <h2>4 Core <em>Systems</em></h2>
-        <div class="chip-bar" role="tablist" aria-label="Select project">
-          <button class="chip active" type="button" data-sys="0" role="tab" aria-selected="true">01 Scam AI + XAI</button>
-          <button class="chip" type="button" data-sys="1" role="tab" aria-selected="false">02 Diary</button>
-          <button class="chip" type="button" data-sys="2" role="tab" aria-selected="false">03 Budget</button>
-          <button class="chip" type="button" data-sys="3" role="tab" aria-selected="false">04 Library</button>
-        </div>
-        <div class="sys-detail" id="sys-detail"></div>
-      </div>
-    </section>
-
-
-    <!-- FRAME 06: Java 25 & Spring Boot 3 ACID Reactor -->
-    <section class="story-frame" id="frame-backend" data-frame="backend">
-      <div class="frame-badge mono"><i></i><span>FRAME 06 / 10 · JAVA 25 ACID REACTOR</span></div>
-      <div class="frame-card">
-        <h2>Java 25 <em>ACID Engine</em></h2>
-        <p class="pane-desc">The <strong>Enterprise Budget Engine</strong> enforces strict transactional accounting integrity across a clean layered Spring Boot 3 architecture.</p>
-        <div class="sys-kpis">
-          <div><strong>&lt;48ms</strong><span class="mono">API Latency</span></div>
-          <div><strong>100%</strong><span class="mono">ACID Safety</span></div>
-          <div><strong>92%</strong><span class="mono">Test Coverage</span></div>
-        </div>
-        <div class="stack-cards">
-          <article class="mini-card">
-            <span class="mono accent">Tier 01 · Controller Layer</span>
-            <h3>Validated REST Contracts</h3>
-            <p>Strict DTO validation, deterministic HTTP status codes, and structured error payloads.</p>
-          </article>
-          <article class="mini-card">
-            <span class="mono accent">Tier 02 · Service Layer</span>
-            <h3>Atomic Balance Invariants</h3>
-            <p>Transactional boundaries guarantee ledger totals reconcile accurately on every concurrent write.</p>
-          </article>
-          <article class="mini-card">
-            <span class="mono accent">Tier 03 · Repository &amp; MySQL</span>
-            <h3>Normalized Relational Schema</h3>
-            <p>Indexed foreign keys and query plans tuned for predictable sub-50ms responses.</p>
-          </article>
-        </div>
-        <div class="cta-bar">
-          <a class="btn-main" href="https://github.com/Yoge-2004/expense-tracker" target="_blank" rel="noopener noreferrer">Inspect Expense Tracker ↗</a>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- FRAME 07: Zero-XSS FastAPI & HttpOnly Crypto Vault -->
-    <section class="story-frame" id="frame-security" data-frame="security">
-      <div class="frame-badge mono"><i></i><span>FRAME 07 / 10 · ZERO-XSS CRYPTO VAULT</span></div>
-      <div class="frame-card">
-        <h2>Zero-XSS <em>Auth Vault</em></h2>
-        <p class="pane-desc">The <strong>Digital Diary Platform</strong> is private by construction—built with FastAPI, SQLAlchemy, PostgreSQL, and zero client-side token storage.</p>
-        <div class="sys-kpis">
-          <div><strong>0%</strong><span class="mono">XSS Exposure</span></div>
-          <div><strong>&lt;14ms</strong><span class="mono">Auth Latency</span></div>
-          <div><strong>PostgreSQL</strong><span class="mono">Encrypted</span></div>
-        </div>
-        <div class="stack-cards">
-          <article class="mini-card mini-card--live">
-            <span class="live-badge mono">Cookie Hardening</span>
-            <h3>HttpOnly + SameSite Signed JWTs</h3>
-            <p>Access and refresh tokens never touch <code>localStorage</code>, neutralizing token-exfiltration scripts.</p>
-          </article>
-          <article class="mini-card">
-            <span class="mono accent">Zero-Framework Frontend</span>
-            <h3>Server-Rendered Jinja2 + Vanilla JS</h3>
-            <p>Minimal attack surface with fast server-side rendering and deterministic session rotation.</p>
-          </article>
-        </div>
-        <div class="cta-bar">
-          <a class="btn-main" href="https://github.com/Yoge-2004/digital-diary-application" target="_blank" rel="noopener noreferrer">Inspect Digital Diary ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FRAME 08: Credentials & 3D Framed Gallery -->
-    <section class="story-frame" id="frame-plaque" data-frame="plaque">
-      <div class="frame-badge mono"><i></i><span>FRAME 08 / 10 · 3D AWARD GALLERY WALL</span></div>
-      <div class="frame-card">
-        <h2>Credentials <em>&amp; Proof</em></h2>
-        <p class="pane-desc">Tap any certificate to inspect full-screen, or open verified PDF credentials below.</p>
-        <div class="cert-grid">
-          <button class="cert-btn" type="button" data-cert="0"><img src="assets/credentials/hack4purpose_hackathon_certificate.webp" alt="Hack4Purpose Hackathon Certificate" loading="lazy"></button>
-          <button class="cert-btn" type="button" data-cert="1"><img src="assets/credentials/srm_hackathon_certificate.webp" alt="SRM Hackathon Certificate" loading="lazy"></button>
-          <button class="cert-btn" type="button" data-cert="2"><img src="assets/credentials/stjoseph_hackathon_certificate.webp" alt="St. Joseph’s Web-A-Thon Certificate" loading="lazy"></button>
-          <button class="cert-btn" type="button" data-cert="3"><img src="assets/credentials/java_scaler.webp" alt="Java Certificate — Scaler" loading="lazy"></button>
-          <button class="cert-btn" type="button" data-cert="4"><img src="assets/credentials/c++_scaler.webp" alt="C++ Certificate — Scaler" loading="lazy"></button>
-        </div>
-        <div class="pdf-list">
-          <a href="assets/credentials/internship_certificate_robowaves.pdf" target="_blank" rel="noopener noreferrer">Robowaves Java Intern <span>PDF ↗</span></a>
-          <a href="assets/credentials/python_GFG.pdf" target="_blank" rel="noopener noreferrer">Python · GeeksforGeeks <span>PDF ↗</span></a>
-          <a href="assets/credentials/web_certificate_coursera.pdf" target="_blank" rel="noopener noreferrer">Web Development · Coursera <span>PDF ↗</span></a>
-          <a href="assets/credentials/cloud_tcs.pdf" target="_blank" rel="noopener noreferrer">Cloud Computing · TCS iON <span>PDF ↗</span></a>
-          <a href="assets/credentials/sql_udemy.pdf" target="_blank" rel="noopener noreferrer">SQL · Udemy <span>PDF ↗</span></a>
-          <a href="assets/credentials/c_udemy.pdf" target="_blank" rel="noopener noreferrer">C Programming · Udemy <span>PDF ↗</span></a>
-          <a href="assets/credentials/mern_octanet_workshop.pdf" target="_blank" rel="noopener noreferrer">MERN Workshop · Octanet <span>PDF ↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FRAME 05: Contact & Chennai Signal Beacon -->
-    <section class="story-frame" id="frame-contact" data-frame="contact">
-      <div class="frame-badge mono"><i></i><span>FRAME 09 / 10 · CHENNAI SIGNAL BEACON</span></div>
-      <div class="frame-card">
-        <h2>Direct <em>Contact</em></h2>
-        <p class="pane-desc">Software Engineer at <strong>LTM</strong> &amp; Applied ML Researcher in Chennai. Open to ambitious engineering collaborations.</p>
-        <div class="mini-card">
-          <span class="mono accent">Core Stack</span>
-          <p style="margin-top:6px"><strong>Java 25 · Spring Boot 3 · Python · FastAPI · DistilBERT · Isolation Forest · SHAP / LIME · MySQL · PostgreSQL · Three.js · Docker · Linux</strong></p>
-        </div>
-        <a class="email-link" href="mailto:yogeshwaranmuthuraman56@gmail.com">yogeshwaranmuthuraman56@gmail.com</a>
-        <div class="cta-bar">
-          <a class="btn-main" href="mailto:yogeshwaranmuthuraman56@gmail.com">Send Email ↗</a>
-          <button class="btn-sub" id="copy-email" type="button">Copy Email</button>
-          <a class="btn-sub" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn-sub" href="assets/docs/resume.pdf" download>Résumé PDF</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Camera Quick-Focus Dock (10 Exhibition Frames) -->
-  <nav class="cam-dock" aria-label="10-frame 3D exhibition dock">
-    <button class="dock-item active" type="button" data-focus="studio">00 Studio</button>
-    <button class="dock-item" type="button" data-focus="monitor">01 Career</button>
-    <button class="dock-item" type="button" data-focus="education">02 Edu</button>
-    <button class="dock-item" type="button" data-focus="hologram">03 AI Lab</button>
-    <button class="dock-item" type="button" data-focus="xai">04 XAI</button>
-    <button class="dock-item" type="button" data-focus="server">05 Systems</button>
-    <button class="dock-item" type="button" data-focus="backend">06 Java</button>
-    <button class="dock-item" type="button" data-focus="security">07 Vault</button>
-    <button class="dock-item" type="button" data-focus="plaque">08 Proof</button>
-    <button class="dock-item" type="button" data-focus="contact">09 Contact</button>
-    <button class="dock-item" id="tour-btn" type="button" aria-pressed="false" title="Start 10-frame voice-narrated 3D tour">▶ Narrate</button>
+  <!-- Right-Side 6-World 3D Station Rail -->
+  <nav class="rail" aria-label="9 Unique 3D Worlds">
+    <button type="button" class="rail-dot active" data-rail="hero" title="01 · 3D Architect Desk"></button>
+    <button type="button" class="rail-dot" data-rail="ltm" title="02 · LTM Software Engineer"></button>
+    <button type="button" class="rail-dot" data-rail="sutherland" title="03 · Sutherland Amazon Retail Support (Non-Voice)"></button>
+    <button type="button" class="rail-dot" data-rail="robowaves" title="04 · Robowaves Java Developer Intern"></button>
+    <button type="button" class="rail-dot" data-rail="education" title="05 · Panimalar B.E. CSE (9.40 CGPA)"></button>
+    <button type="button" class="rail-dot" data-rail="jobguard" title="06 · JobGuard v16.0.0 Explainable Fraud AI"></button>
+    <button type="button" class="rail-dot" data-rail="expense" title="07 · ExpenseTracker PRO v1.0.13"></button>
+    <button type="button" class="rail-dot" data-rail="vault" title="08 · Digital Diary Vault & Library OS"></button>
+    <button type="button" class="rail-dot" data-rail="museum" title="09 · Obsidian Certificate Museum"></button>
   </nav>
 
-  <!-- Certificate Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer" aria-hidden="true">
-    <div class="lb-box">
-      <div class="lb-top">
-        <span class="mono" id="lb-title">Certificate</span>
-        <div class="lb-btns">
-          <button class="tool-btn" id="lb-prev" type="button" aria-label="Previous">←</button>
-          <button class="tool-btn" id="lb-next" type="button" aria-label="Next">→</button>
-          <button class="tool-btn" id="lb-close" type="button" aria-label="Close">✕</button>
+  <!-- 6 UNIQUE 3D WORLDS ON SCROLL WITH CRISP VECTOR DETAIL PANELS & LIVE INTERACTIVE LABS -->
+  <main class="story-track">
+
+    <!-- WORLD 01 · 100% UNOBSTRUCTED 3D STUDIO DESK (CONTENT INTEGRATED DIRECTLY INSIDE 3D MONITOR FRAME) -->
+    <section class="frame-sec frame-sec--hero frame-sec--hero-pure" id="world-hero" data-world="hero">
+      <article class="frame-card hero-mobile-card" aria-label="Portfolio Introduction">
+        <span class="kicker">WORLD 01 / 09 · STUDIO DESK</span>
+        <h1 class="h1">Yogeshwaran Muthuraman</h1>
+        <p class="desc">Software Engineer at LTM · B.E. CSE (9.40 CGPA) · ICISD'26 Researcher. Scroll to explore 9 interactive 3D worlds.</p>
+        <div class="grid3-kpi">
+          <div class="kpi"><strong style="color:#f87171;">98.45%</strong><span>JobGuard AI</span></div>
+          <div class="kpi"><strong style="color:#60c0fc;">1,425+</strong><span>Auto Tests</span></div>
+          <div class="kpi"><strong style="color:#34d89c;">9.40/10</strong><span>B.E. CSE</span></div>
+        </div>
+      </article>
+      <div class="hero-pure-dock">
+        <a class="pill pill--hi" href="#world-ltm">Enter World 02 ↓</a>
+        <button type="button" class="pill" id="btn-mon-scroll">Scroll Monitor ↕</button>
+        <button type="button" class="pill" data-copy-email>Copy Email</button>
+      </div>
+    </section>
+
+    <!-- WORLD 02 · LTM — SOFTWARE ENGINEER -->
+    
+    <div class="world-bridge" data-bridge="ltm" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">01 → 02 · OCT 2026 · ENTERPRISE BACKEND</span>
+        <div class="bridge-line bridge-line--a">STUDIO DESK</div>
+        <div class="bridge-line bridge-line--b">LTM MICROSERVICES</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--left" id="world-ltm" data-world="ltm">
+      <div class="frame-card">
+        <div class="kicker">WORLD 02 / 09 · ENTERPRISE ENGINEERING WORKSTATION</div>
+        <h2 class="h2">LTM — Software Engineer</h2>
+        <p class="desc">
+          <strong>Oct 2026 – Present</strong> · Designing and shipping production backend and full-stack enterprise software systems, microservices workflows, and automated quality pipelines.
+        </p>
+        <div class="chip-row" id="ltm-screen-tabs">
+          <button type="button" class="chip active" data-ltm-view="0">Microservices</button>
+          <button type="button" class="chip" data-ltm-view="1">CI/CD Pipeline</button>
+          <button type="button" class="chip" data-ltm-view="2">Cluster Telemetry</button>
+          <button type="button" class="chip" id="btn-ltm-focus">Focus Screen ⤢</button>
         </div>
       </div>
-      <img id="lb-img" src="" alt="">
+    </section>
+
+    <!-- WORLD 03 · SUTHERLAND — AMAZON RETAIL SUPPORT (NON-VOICE) -->
+    
+    <div class="world-bridge" data-bridge="sutherland" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">02 → 03 · 100% NON-VOICE · OPERATIONS</span>
+        <div class="bridge-line bridge-line--a">ENTERPRISE SCALE</div>
+        <div class="bridge-line bridge-line--b">AMAZON RETAIL SUPPORT</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--left" id="world-sutherland" data-world="sutherland">
+      <div class="frame-card">
+        <div class="kicker">WORLD 03 / 09 · AMAZON RETAIL SUPPORT · NON-VOICE DIGITAL DESK</div>
+        <h2 class="h2">Sutherland — Amazon Retail Support</h2>
+        <p class="desc">
+          <strong>May 2026 – Oct 2026 · Customer Support Associate (Non-Voice)</strong> · Handled live written customer chat and retail order escalations for Amazon Retail Support with structured SLA precision and high first-contact resolution.
+        </p>
+        <div class="chip-row" id="suth-screen-tabs">
+          <button type="button" class="chip active" data-suth-view="0">Live Chat Queue</button>
+          <button type="button" class="chip" data-suth-view="1">SLA &amp; Escalations</button>
+          <button type="button" class="chip" data-suth-view="2">Shift Analytics</button>
+          <button type="button" class="chip" id="btn-suth-focus">Focus Screen ⤢</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 04 · ROBOWAVES — JAVA DEVELOPER INTERN -->
+    
+    <div class="world-bridge" data-bridge="robowaves" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">03 → 04 · SOLID · STREAMS · JUNIT 5</span>
+        <div class="bridge-line bridge-line--a">CUSTOMER EMPATHY</div>
+        <div class="bridge-line bridge-line--b">ROBOWAVES JAVA INTERN</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--right" id="world-robowaves" data-world="robowaves">
+      <div class="frame-card">
+        <div class="kicker">WORLD 04 / 09 · CORE JAVA &amp; SOLID ENGINEERING NOTES</div>
+        <h2 class="h2">Robowaves — Java Developer Intern</h2>
+        <p class="desc">
+          <strong>Jun 2025 – Aug 2025 · Chennai</strong> · Engineered modular Core Java backend services applying <strong>SOLID principles</strong>, <code>@RestController</code> endpoints, <code>Stream.filter()</code> pipelines, <code>Optional&lt;T&gt;</code> null-safety, and automated unit tests.
+        </p>
+        <div class="chip-row" id="robo-screen-tabs">
+          <button type="button" class="chip active" data-robo-view="0">OrderService.java</button>
+          <button type="button" class="chip" data-robo-view="1">Stream &amp; Optional</button>
+          <button type="button" class="chip" data-robo-view="2">JUnit 5 Tests</button>
+          <button type="button" class="chip" id="btn-robo-focus">Focus IDE ⤢</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 05 · PANIMALAR ENGINEERING COLLEGE — B.E. CSE -->
+    
+    <div class="world-bridge" data-bridge="education" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">04 → 05 · FIRST CLASS WITH DISTINCTION</span>
+        <div class="bridge-line bridge-line--a">SOFTWARE CRAFT</div>
+        <div class="bridge-line bridge-line--b">ANNA UNIVERSITY 9.40</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--right" id="world-education" data-world="education">
+      <div class="frame-card">
+        <div class="kicker">WORLD 05 / 09 · ACADEMIC HONORS &amp; DEGREE FOLIO</div>
+        <h2 class="h2">Panimalar Engineering College — B.E. CSE</h2>
+        <p class="desc">
+          <strong>2022 – 2026 · CGPA 9.40 / 10</strong> · B.E. Computer Science &amp; Engineering, Chennai. Strong foundations in Data Structures, Algorithms, OS, DBMS, and Machine Learning.
+        </p>
+        <div class="row-tl">
+          <div class="tl-entry">
+            <div class="tl-head"><strong>Nav Bharath Vidyalaya — HSC (Class XII)</strong><span>2021 – 2022 · 91%</span></div>
+            <div class="tl-sub">Higher Secondary Computer Science &amp; Mathematics distinction.</div>
+          </div>
+          <div class="tl-entry">
+            <div class="tl-head"><strong>Nav Bharath Vidyalaya — SSLC (Class X)</strong><span>2019 – 2020 · 90%</span></div>
+            <div class="tl-sub">Secondary school academic honors.</div>
+          </div>
+        </div>
+        <div class="chip-row" style="margin-top:12px;">
+          <button type="button" class="chip" id="btn-edu-focus">Focus Certificate ⤢</button>
+          <button type="button" class="chip" id="btn-edu-lightbox">Inspect Full Certificate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 03 · JOBGUARD v16 ANODIZED AI COMPUTE CORE & NEURAL CONSTELLATION -->
+    
+    <div class="world-bridge" data-bridge="jobguard" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">05 → 06 · 98.45% · 0.9942 ROC-AUC</span>
+        <div class="bridge-line bridge-line--a">ACADEMIC RIGOR</div>
+        <div class="bridge-line bridge-line--b">JOBGUARD AI v16</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--left" id="world-jobguard" data-world="jobguard">
+      <div class="frame-card frame-card--wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="kicker">WORLD 06 / 09 · 3D DUAL-FAN GPU AI SERVER &amp; LIVE OLED TELEMETRY</div>
+          <div class="chip-row"><button type="button" class="chip" id="btn-jg-focus">Focus OLED ↗</button><a class="chip" href="https://github.com/Yoge-2004/fake-job-detection-python" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></div>
+        </div>
+        <h2 class="h2">JobGuard v16.0.0 — Explainable Fraud AI</h2>
+        <p class="desc">
+          Sliding-Window Max-Gated MIL + INT8 dynamic quantization achieving <strong>98.45% test accuracy</strong>, <strong>0.9942 ROC-AUC</strong>, <strong>100% scam recall</strong>, and <strong>&lt;200ms</strong> CPU latency with SHAP/LIME explainability. Watch the <strong>real GPU server physically switch between Crimson Alert and Emerald Safe with spinning fans</strong> as you test job text below:
+        </p>
+        <div class="chip-row" id="jg-presets"></div>
+        <textarea class="wb-textarea" id="jg-in" aria-label="Job posting text for live fraud analysis"></textarea>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong class="mono" id="jg-score" style="font-size:13px;min-width:74px;">--%</strong>
+          <div class="bar-track"><div class="bar-fill" id="jg-fill"></div></div>
+          <span class="tag" id="jg-verdict">--</span>
+        </div>
+        <div class="box">
+          <div class="mono muted" style="font-size:10.5px;margin-bottom:6px;">LIVE SHAP / LIME TOKEN ATTRIBUTION</div>
+          <div class="shap-box" id="jg-shap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 04 · EXPENSETRACKER PRO FINTECH LASER OCR RIG & 3D BRASS BAR CHART -->
+    
+    <div class="world-bridge" data-bridge="expense" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">06 → 07 · WASM OCR · 1,425+ TESTS</span>
+        <div class="bridge-line bridge-line--a">FRAUD DETECTION</div>
+        <div class="bridge-line bridge-line--b">EXPENSETRACKER PRO</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--right" id="world-expense" data-world="expense">
+      <div class="frame-card frame-card--wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="kicker">WORLD 07 / 09 · 3D FLATBED SCANNER, RECEIPT, ANDROID PHONE &amp; CALCULATOR</div>
+          <div class="chip-row"><button type="button" class="chip" id="btn-exp-focus">Focus Phone ↗</button><a class="chip" href="https://github.com/Yoge-2004/expense-tracker" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></div>
+        </div>
+        <h2 class="h2">ExpenseTracker PRO v1.0.13</h2>
+        <p class="desc">
+          <strong>Java 27 (Temurin ZGC) + Spring Boot 4.1.2</strong>, Python 3.14 FastAPI dual-engine ML retraining, WebAssembly Tesseract.js multi-tax OCR, Expo React Native Android APK, Neon Serverless PostgreSQL, and <strong>1,425+ passing tests</strong>. Switch receipts below to wake the <strong>real Android smartphone FinTech dashboard</strong> and advance the <strong>flatbed scanner optical beam</strong> live:
+        </p>
+        <div class="chip-row">
+          <button type="button" class="chip active" data-ocr="cloud">Neon Cloud Invoice</button>
+          <button type="button" class="chip" data-ocr="coffee">Chennai Bistro</button>
+          <button type="button" class="chip" data-ocr="hardware">Workstation Hardware</button>
+        </div>
+        <div class="grid2">
+          <div class="ocr-paper"><div class="scanline" id="ocr-scan"></div><div id="ocr-paper"></div></div>
+          <pre class="ocr-json" id="ocr-json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 05 · TITANIUM HARDWARE PASSKEY VAULT + LIBRARY OS + LIVE ZSH -->
+    
+    <div class="world-bridge" data-bridge="vault" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">07 → 08 · WEBAUTHN · JAVA 26</span>
+        <div class="bridge-line bridge-line--a">FINTECH MOBILE</div>
+        <div class="bridge-line bridge-line--b">PASSKEY VAULT & LMS</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--left" id="world-vault" data-world="vault">
+      <div class="frame-card frame-card--wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="kicker">WORLD 08 / 09 · 3D BIOMETRIC SAFE, USB-C PASSKEY &amp; LIBRARY BOOKS</div>
+          <div class="chip-row">
+            <button type="button" class="chip active" data-vtab="diary">Passkey Vault</button>
+            <button type="button" class="chip" data-vtab="library">Library OS v3.4</button>
+            <button type="button" class="chip" data-vtab="terminal">zsh Terminal</button>
+            <button type="button" class="chip" id="btn-vault-focus">Focus Vault ↗</button>
+          </div>
+        </div>
+
+        <!-- Sub-Panel A: Digital Diary Passkey Vault -->
+        <div data-vpanel="diary" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 class="h2">Digital Diary — Hardware Passkey Vault</h2>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="tag tag--hi" id="v-status">LOCKED</span>
+              <a class="chip" href="https://github.com/Yoge-2004/digital-diary-application" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            </div>
+          </div>
+          <p class="desc">
+            Zero-build <strong>FastAPI + Jinja2 + Vanilla JS</strong> secured by HttpOnly SameSite JWT (24h access / 30d refresh), 6–8 digit Security PIN, and <strong>WebAuthn Passkeys</strong>. Unlock below to watch the <strong>3D steel safe wheel turn and the vault door physically swing open</strong>, revealing the leather journal inside:
+          </p>
+          <div class="grid2" style="align-items:center;">
+            <div class="box">
+              <div class="pin-dots" id="v-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="keypad">
+                <button type="button" data-v-key="1">1</button><button type="button" data-v-key="2">2</button><button type="button" data-v-key="3">3</button>
+                <button type="button" data-v-key="4">4</button><button type="button" data-v-key="5">5</button><button type="button" data-v-key="6">6</button>
+                <button type="button" data-v-key="7">7</button><button type="button" data-v-key="8">8</button><button type="button" data-v-key="9">9</button>
+                <button type="button" data-v-key="c">CLR</button><button type="button" data-v-key="0">0</button><button type="button" data-v-key="b">⌫</button>
+              </div>
+            </div>
+            <div class="box" style="display:flex;flex-direction:column;gap:10px;">
+              <div id="v-body"></div>
+              <div class="chip-row">
+                <button type="button" class="chip active" id="v-passkey">WebAuthn Passkey</button>
+                <button type="button" class="chip" id="v-lock">Lock</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Panel B: Library OS v3.4.0 -->
+        <div data-vpanel="library" style="display:none;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 class="h2">Library OS v3.4.0 — Multi-Branch Isolation</h2>
+            <a class="chip" href="https://github.com/Yoge-2004/lms-javafx" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+          </div>
+          <p class="desc">
+            <strong>Java 26 + JavaFX 26</strong> cross-platform desktop suite with Global Registry + Branch-Scoped Operational Data isolation, circulation, fines, invoices, backups, and DB mirroring:
+          </p>
+          <div class="chip-row">
+            <button type="button" class="chip active" data-lib="central">Chennai Central</button>
+            <button type="button" class="chip" data-lib="vadapalani">Vadapalani</button>
+            <button type="button" class="chip" data-lib="annex">South Annex</button>
+          </div>
+          <div class="chip-row" id="lib-meta"></div>
+          <div class="box" style="overflow-x:auto;">
+            <table class="lib-table">
+              <thead><tr><th>ISBN / ID</th><th>Title</th><th>Branch Scope</th><th>Status</th></tr></thead>
+              <tbody id="lib-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Panel C: Live zsh Terminal -->
+        <div data-vpanel="terminal" style="display:none;flex-direction:column;gap:10px;">
+          <h2 class="h2">YogeshOS Live zsh Terminal</h2>
+          <p class="desc">Run commands directly against the 9-world 3D portfolio—including <code>lamp</code> and <code>daylight</code> to control studio lighting:</p>
+          <div class="term-out" id="wb-term-out"></div>
+          <div class="term-in">
+            <span style="color:#10b981;">$ ~</span>
+            <input type="text" id="wb-term-in" placeholder="Type whoami, career, projects, paper, lamp, daylight..." autocomplete="off" spellcheck="false">
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip" data-tcmd="whoami">whoami</button>
+            <button type="button" class="chip" data-tcmd="projects">projects</button>
+            <button type="button" class="chip" data-tcmd="paper">paper</button>
+            <button type="button" class="chip" data-tcmd="lamp">lamp</button>
+            <button type="button" class="chip" data-tcmd="daylight">daylight</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD 06 · CURVED 5-CERTIFICATE 3D MUSEUM GALLERY + TITANIUM CONTACT PHONE -->
+    
+    <div class="world-bridge" data-bridge="museum" aria-hidden="true">
+      <div class="bridge-conduit">
+        <span class="bridge-beam"></span>
+        <span class="bridge-node"></span>
+      </div>
+      <div class="bridge-stage">
+        <span class="bridge-meta mono">08 → 09 · RESEARCH · HACKATHONS · CLOUD</span>
+        <div class="bridge-line bridge-line--a">ZERO-TRUST SECURITY</div>
+        <div class="bridge-line bridge-line--b">22-CREDENTIAL GALLERY</div>
+      </div>
+    </div>
+    <section class="frame-sec frame-sec--left" id="world-museum" data-world="museum">
+      <div class="frame-card frame-card--wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="kicker">WORLD 09 / 09 · 22-CREDENTIAL 3D MUSEUM GALLERY &amp; CONTACT</div>
+          <button type="button" class="chip" id="btn-museum-focus">Focus Gallery ↗</button>
+        </div>
+        <h2 class="h2">22 Verified Credentials &amp; Direct Contact</h2>
+        <p class="desc">
+          Filter <strong>22 verified certificates</strong> by category below—the <strong>3D brass gallery wall dynamically updates</strong> to hang your active selection under the studio sconces. Click any preview for full-resolution inspection:
+        </p>
+        <div class="chip-row" id="cert-cats"></div>
+        <div class="chip-row cert-tabs-scroll" id="cert-tabs"></div>
+        <button type="button" class="cert-preview-wrap" id="cert-preview-btn" aria-label="Open full resolution certificate">
+          <img id="cert-preview-img" src="" alt="Verified Certificate">
+        </button>
+        <div class="mono muted" id="cert-preview-meta" style="font-size:12px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div>
+            <div class="mono muted" id="ist-now" style="font-size:12px;">Chennai, India · IST</div>
+            <div class="mono accent" id="gh-stats-pill" style="font-size:12px;">GitHub @Yoge-2004</div>
+          </div>
+          <div class="chip-row">
+            <a class="pill pill--hi" href="mailto:yogeshwaranmuthuraman56@gmail.com">Send Email ↗</a>
+            <button type="button" class="pill" data-copy-email>Copy Email</button>
+            <a class="pill" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native Mobile & Tablet Full-Screen 3D World Deck + Collapsible Bottom Sheet Controls (<= 1024px only) -->
+  <div class="mob-sheet-backdrop" id="mob-sheet-backdrop" aria-hidden="true"></div>
+  <aside class="mob-deck" id="mob-deck" aria-label="Mobile 3D World Navigator">
+    <div class="mob-deck-peek" id="mob-deck-peek" role="button" tabindex="0" aria-expanded="false" aria-label="Expand world details">
+      <div class="mob-handle" aria-hidden="true"></div>
+      <div class="mob-peek-row">
+        <div class="mob-peek-info">
+          <span class="mono mob-peek-kicker" id="mob-peek-kicker">01 / 09 · SWIPE 3D STAGE</span>
+          <strong class="mob-peek-title" id="mob-peek-title">Studio Desk — Yogeshwaran</strong>
+        </div>
+        <button type="button" class="pill pill--hi mob-sheet-btn" id="mob-sheet-btn">Details ↑</button>
+      </div>
+    </div>
+    <nav class="mob-world-nav" aria-label="Switch 3D Worlds">
+      <button type="button" class="mob-nav-arrow" id="mob-prev" aria-label="Previous 3D World">‹</button>
+      <div class="mob-world-pills" id="mob-world-pills">
+        <button type="button" class="mob-wpill active" data-mob-world="hero">01 Desk</button>
+        <button type="button" class="mob-wpill" data-mob-world="ltm">02 LTM</button>
+        <button type="button" class="mob-wpill" data-mob-world="sutherland">03 Sutherland</button>
+        <button type="button" class="mob-wpill" data-mob-world="robowaves">04 Robowaves</button>
+        <button type="button" class="mob-wpill" data-mob-world="education">05 Education</button>
+        <button type="button" class="mob-wpill" data-mob-world="jobguard">06 JobGuard</button>
+        <button type="button" class="mob-wpill" data-mob-world="expense">07 Expense</button>
+        <button type="button" class="mob-wpill" data-mob-world="vault">08 Vault</button>
+        <button type="button" class="mob-wpill" data-mob-world="museum">09 Museum</button>
+      </div>
+      <button type="button" class="mob-nav-arrow" id="mob-next" aria-label="Next 3D World">›</button>
+    </nav>
+  </aside>
+
+  <!-- Full-Resolution Certificate Lightbox -->
+  <div class="modal" id="lb-modal" role="dialog" aria-modal="true" aria-label="Certificate full resolution">
+    <div class="modal-card">
+      <img id="lb-img" src="" alt="Certificate">
+      <div class="modal-foot">
+        <span class="mono" id="lb-title" style="font-size:12.5px;"></span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="pill" id="lb-prev" style="height:32px;">← Prev</button>
+          <button type="button" class="pill" id="lb-next" style="height:32px;">Next →</button>
+          <button type="button" class="pill pill--hi" id="lb-close" style="height:32px;">Close</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+    <!-- Guided Studio Narrator Caption & Controls Dock -->
+  <aside class="narrator-bar" id="narrator-bar" aria-live="polite" aria-label="Studio Voice Guide">
+    <div class="narrator-top">
+      <div class="narrator-meta">
+        <span class="narrator-dot" id="narrator-dot"></span>
+        <span class="mono narrator-title" id="narrator-title">01 / 09 · STUDIO GUIDE</span>
+      </div>
+      <div class="narrator-ctrls">
+        <button type="button" class="narr-btn" id="narr-prev" title="Previous World" aria-label="Previous World"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg></button>
+        <button type="button" class="narr-btn" id="narr-pause" title="Pause / Resume Guide" aria-label="Pause or Resume"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.8"/><rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.8"/></svg></button>
+        <button type="button" class="narr-btn" id="narr-next" title="Next World" aria-label="Next World"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button>
+        <button type="button" class="narr-btn narr-btn--wide active" id="narr-auto" title="Auto-advance through all 9 worlds">Auto-Guide: On</button>
+        <button type="button" class="narr-btn" id="narr-close" title="Stop Narration" aria-label="Close Guide"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="narrator-caption" id="narrator-caption"></p>
+    <div class="narrator-prog"><div class="narrator-prog-fill" id="narrator-prog-fill"></div></div>
+  </aside>
 
-  <noscript>
-    <section style="padding:32px;max-width:760px;margin:0 auto;color:#f5f3ef;background:#0b0c10;font-family:sans-serif">
-      <h1>Yogeshwaran Muthuraman — Software Engineer at LTM &amp; Applied ML Researcher</h1>
-      <p>B.E. Computer Science &amp; Engineering (CGPA 9.40/10), Panimalar Engineering College, Chennai. Software Engineer at LTM (Oct 2026–Present), formerly Sutherland (May–Oct 2026) and Robowaves (Jun–Aug 2025). Published at ICISD’26 (Paper ICISD26-408) on recruitment-scam detection (99% accuracy, 99.99% ROC-AUC, SHAP/LIME explainability).</p>
-      <p>Projects: Scam Detection &amp; Explainable Fraud Engine, Digital Diary Platform, Enterprise Budget Engine, Library Management System.</p>
-      <p>Contact: <a href="mailto:yogeshwaranmuthuraman56@gmail.com" style="color:#f59e0b">yogeshwaranmuthuraman56@gmail.com</a> | <a href="https://github.com/Yoge-2004" style="color:#f59e0b">GitHub</a></p>
-    </section>
-  </noscript>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

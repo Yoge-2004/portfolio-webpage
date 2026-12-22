@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "notes": "Drop real sculpted .glb 3D models into assets/models/ and map any world key below (hero, ltm, sutherland, robowaves, education, jobguard, expense, vault, museum). Unmapped or missing models automatically fall back to the unobstructed 4K photorealistic worlds.",
+  "models": {}
+}
