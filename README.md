@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://yoge-2004.github.io/portfolio-webpage/"><b>Open the live site</b></a>
+  <a href="https://yoge-2004.github.io/portfolio-webpage/"><b>Open the live site</b></a><br>
+  <a href="https://yoge-2004.github.io/portfolio-webpage/">https://yoge-2004.github.io/portfolio-webpage/</a>
 </p>
 
 <img src="assets/readme/terminal.svg" width="100%" alt="Software Engineer at LTM, ICISD’26 researcher">
@@ -16,17 +17,7 @@ An interactive 3D portfolio that walks through my work in nine worlds. Built wit
 
 ## The nine worlds
 
-| # | World | What you’ll find |
-|---|---|---|
-| 1 | Architect studio desk | Desk lamp, coffee mug and a live zsh-style terminal |
-| 2 | LTM | Software engineering: services, pipelines, telemetry |
-| 3 | Sutherland | Amazon Retail Support |
-| 4 | Robowaves | Java developer internship |
-| 5 | Panimalar Engineering College | B.E. Computer Science and Engineering |
-| 6 | JobGuard | Explainable fraud detection for job postings |
-| 7 | ExpenseTracker PRO | Full-stack expense tracking with receipt OCR |
-| 8 | Digital Diary and Library OS | Passkey-protected vault and multi-branch library system |
-| 9 | Certificate museum | A gallery of verified credentials |
+<img src="assets/readme/worlds.svg" width="100%" alt="1. Studio desk: Lamp, coffee, live terminal; 2. LTM: Services and pipelines; 3. Sutherland: Amazon Retail Support; 4. Robowaves: Java internship; 5. B.E. CSE: Panimalar Engineering College; 6. JobGuard: Explainable fraud AI; 7. ExpenseTracker: Receipt OCR, web and mobile; 8. Vault and Library: Passkeys, multi-branch; 9. Museum: Verified credentials">
 
 <img src="assets/readme/divider.svg" width="100%" alt="">
 
@@ -82,6 +73,13 @@ sw.js     offline support
 
 </details>
 
+## License
+
+Copyright © 2026 Yogeshwaran Muthuraman. All rights reserved. No part of this project may be copied, modified or redistributed without written permission; see [LICENSE](LICENSE). Bundled libraries in `vendor/` keep their own licenses.
+
 ## Contact
 
-[GitHub](https://github.com/Yoge-2004) · [Email](mailto:yogeshwaranmuthuraman56@gmail.com)
+- Live site: <https://yoge-2004.github.io/portfolio-webpage/>
+- GitHub: [Yoge-2004](https://github.com/Yoge-2004)
+- Email: <yogeshwaranmuthuraman56@gmail.com>
+- License: [All rights reserved](LICENSE)
