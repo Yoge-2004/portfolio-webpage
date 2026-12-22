@@ -1,54 +1,87 @@
-# Portfolio v2 — a 3D world you fly through
+<p align="center">
+  <a href="https://yoge-2004.github.io/portfolio-webpage/"><img src="assets/readme/banner.svg" width="100%" alt="Yogeshwaran Muthuraman, a portfolio in nine 3D worlds"></a>
+</p>
 
-Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
+<p align="center">
+  <a href="https://yoge-2004.github.io/portfolio-webpage/"><b>Open the live site</b></a>
+</p>
 
-## Run locally
-Serve the folder over HTTP (ES modules do not load from `file://`):
+<img src="assets/readme/terminal.svg" width="100%" alt="Software Engineer at LTM, ICISD’26 researcher">
 
-    python3 -m http.server 8000
-    # open http://localhost:8000
+An interactive 3D portfolio that walks through my work in nine worlds. Built with HTML, CSS, vanilla JavaScript, Three.js and GSAP, with no build step.
 
-## How it works
-- `js/scene.js` is one fragment shader that raymarches a lit 3D world: a chrome sculpture, glowing gates, a neural lattice, data monoliths, a helix and a stack of network layers, over a reflective floor. Six set pieces repeat along a long corridor.
-- `js/app.js` maps the page scroll to the camera's flight along that corridor. Each section owns a stretch of the flight (`data-u="start,end"` in `index.html`, in cells).
-- The page in front: kinetic hero type, a statement whose words light up as you read, animated architecture diagrams per project, stacked project cards, marquees, a draggable certificate gallery, a custom cursor and magnetic buttons.
-- Night and Day themes (toggle in the header; remembered). Both are lit differently in the 3D scene.
+<a href="https://yoge-2004.github.io/portfolio-webpage/"><img src="assets/og-preview.jpg" width="100%" alt="Studio desk with a lamp, keyboard and curved display"></a>
 
-## Options (URL parameters)
-- `?nopre` skips the intro loader.
-- `?scale=0.5` fixes the 3D render scale (otherwise an adaptive governor picks it from frame time).
-- `?field=css` turns the 3D scene off and uses the CSS backdrop.
+<img src="assets/readme/divider.svg" width="100%" alt="">
 
-## Behaviour
-- Respects `prefers-reduced-motion`: no camera inertia, no ambient motion, reveals are instant.
-- Without WebGL2, the page falls back to a CSS backdrop. All content and navigation still work.
-- On screens under 960px wide, or shorter than 860px, the project cards flow instead of stacking.
+## The nine worlds
 
-## Performance
-- The 3D render scale adapts to measured frame time (0.36–0.9 of CSS pixels). Motion and timing never change; only resolution does.
-- Shader: sky pixels exit the march early, the floor reflection gets a smaller step budget, fewer ambient-occlusion samples, and a shorter far plane. Measured on the same software renderer, this was about 30% faster in the hero and about 65% faster in the lattice scene, against the previous build.
-- Once nothing has moved for 1.5 s, the 3D renders at half rate. Scroll-driven DOM updates only run when the scroll position or layout changed.
-- No `backdrop-filter` or CSS `filter` sits over the live canvas; surfaces use opaque-ish backgrounds, and card dimming uses an opacity layer.
+| # | World | What you’ll find |
+|---|---|---|
+| 1 | Architect studio desk | Desk lamp, coffee mug and a live zsh-style terminal |
+| 2 | LTM | Software engineering: services, pipelines, telemetry |
+| 3 | Sutherland | Amazon Retail Support |
+| 4 | Robowaves | Java developer internship |
+| 5 | Panimalar Engineering College | B.E. Computer Science and Engineering |
+| 6 | JobGuard | Explainable fraud detection for job postings |
+| 7 | ExpenseTracker PRO | Full-stack expense tracking with receipt OCR |
+| 8 | Digital Diary and Library OS | Passkey-protected vault and multi-branch library system |
+| 9 | Certificate museum | A gallery of verified credentials |
 
-## Deploy
-GitHub Pages serves this repository from the root of `master` (legacy branch build), so there is no build step and no workflow: push to `master` and the site updates. The `.nojekyll` file stops Pages from running Jekyll over the files.
+<img src="assets/readme/divider.svg" width="100%" alt="">
 
-## Behaviour
-- Respects `prefers-reduced-motion`: no camera inertia, no ambient motion, reveals are instant.
-- Without WebGL2, the page falls back to a CSS backdrop. All content and navigation still work.
-- On screens under 960px wide, or shorter than 860px, the project cards flow instead of stacking.
+## Featured projects
 
-## Performance
-- The 3D render scale adapts to measured frame time (0.36–0.9 of CSS pixels). Motion and timing never change; only resolution does.
-- Shader: sky pixels exit the march early, the floor reflection gets a smaller step budget, fewer ambient-occlusion samples, and a shorter far plane. Measured on the same software renderer, this was about 30% faster in the hero and about 65% faster in the lattice scene, against the previous build.
-- Once nothing has moved for 1.5 s, the 3D renders at half rate. Scroll-driven DOM updates only run when the scroll position or layout changed.
-- No `backdrop-filter` or CSS `filter` sits over the live canvas; surfaces use opaque-ish backgrounds, and card dimming uses an opacity layer.
+<img src="assets/readme/projects.svg" width="100%" alt="JobGuard, ExpenseTracker PRO, Digital Diary and Library OS">
 
-## Deploy (replaces the live site)
-1. Replace the repository contents with this folder (keep `.git`).
-2. Delete the old Vite project: `src/`, `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, and the old deploy workflow.
-3. GitHub Pages: Source = branch `master`, folder `/ (root)`.
+## Journey
 
-## What has and has not been checked
-- Checked: modules parse; the page loads with no console errors; the shader compiles; every section laid out on desktop and several on phone with the 3D off (no horizontal overflow at 1440 or 390 wide); hero, research and work rendered with the 3D on; Day theme hero; Night hero at phone size.
-- Not checked: real frame rates (headless Chromium renders WebGL in software, so only before/after ratios are meaningful); the 3D behind sections 2, 4, 6–9; Day theme beyond the hero; tablet sizes; real touch devices.
+<img src="assets/readme/journey.svg" width="100%" alt="Panimalar, then Robowaves, Sutherland and LTM">
+
+## Tech stack
+
+<img src="assets/readme/stack.svg" width="100%" alt="Java, Spring Boot, Python, FastAPI, PyTorch, PostgreSQL, JavaScript, Three.js, GSAP, WebGL, React Native, JavaFX">
+
+<img src="assets/readme/divider.svg" width="100%" alt="">
+
+## Run it locally
+
+```bash
+git clone https://github.com/Yoge-2004/portfolio-webpage.git
+cd portfolio-webpage
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+ES modules don’t load from `file://`, so serve the folder over HTTP.
+
+<details>
+<summary><b>How it fits together</b></summary>
+
+```mermaid
+flowchart LR
+  H[index.html] --> A[js/app.js]
+  A --> D[data.js<br>content]
+  A --> W[worlds3d.js<br>3D worlds]
+  A --> M[motion.js<br>animation]
+  A --> B[workbench.js<br>workbench]
+  A --> S[audio.js<br>sound]
+```
+
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
+
+```text
+assets/   images, audio narration, videos, certificates
+css/      stylesheets
+js/       application modules
+vendor/   Three.js and GSAP, served locally
+sw.js     offline support
+```
+
+</details>
+
+## Contact
+
+[GitHub](https://github.com/Yoge-2004) · [Email](mailto:yogeshwaranmuthuraman56@gmail.com)
