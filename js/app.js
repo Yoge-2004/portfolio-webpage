@@ -159,7 +159,7 @@ function handleRealObjectAction(id) {
     audio.keyClick();
     const focused = worlds3d.toggleLtmFocus();
     const fb = $('#btn-ltm-focus');
-    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Screen ⤢'; }
+    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Screen'; }
     toast(focused ? 'Ultrawide Monitor · Focused Close-Up' : 'LTM Workstation · Wide View');
     return;
   }
@@ -188,7 +188,7 @@ function handleRealObjectAction(id) {
     audio.keyClick();
     const focused = worlds3d.toggleSuthFocus();
     const fb = $('#btn-suth-focus');
-    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Screen ⤢'; }
+    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Screen'; }
     toast(focused ? 'Non-Voice Support Monitor · Focused Close-Up' : 'Sutherland Workstation · Wide View');
     return;
   }
@@ -217,7 +217,7 @@ function handleRealObjectAction(id) {
     audio.keyClick();
     const focused = worlds3d.toggleRoboFocus();
     const fb = $('#btn-robo-focus');
-    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus IDE ⤢'; }
+    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus IDE'; }
     toast(focused ? 'MacBook Pro Java IDE · Focused Close-Up' : 'Robowaves Desk · Wide View');
     return;
   }
@@ -239,7 +239,7 @@ function handleRealObjectAction(id) {
     audio.keyClick();
     const focused = worlds3d.toggleEduFocus();
     const fb = $('#btn-edu-focus');
-    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Certificate ⤢'; }
+    if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Certificate'; }
     toast(focused ? 'Anna University B.E. Degree · Focused Close-Up (9.40 CGPA)' : 'Education Folio · Wide View');
     return;
   }
@@ -355,7 +355,9 @@ const vidSpeed = $('#vid-speed');
 const vidQual = $('#vid-qual');
 let isScrubbing = false;
 
-const worlds3d = new MultiWorld3D({
+let worlds3d;
+try {
+  worlds3d = new MultiWorld3D({
   canvas: $('#studio-canvas'),
   pinsContainer: $('#world-pins'),
   degreeCertSrc: DEGREE_CERT_SRC,
@@ -368,11 +370,18 @@ const worlds3d = new MultiWorld3D({
   onVideoState: ({ mode, label, progress, rate, speed, playing }) => {
     if (vidLbl) vidLbl.textContent = mode === 'loop' ? `${label} · ${rate.toFixed(1)}×` : `${label} · ${Math.round(progress * 100)}%`;
     if (vidDot) vidDot.classList.toggle('live', playing);
-    if (vidPlay) vidPlay.textContent = mode === 'loop' ? (playing ? '⏸ Pause' : '▶ Spin') : '▶ Play';
+    if (vidPlay) vidPlay.textContent = mode === 'loop' ? (playing ? 'Pause' : 'Spin') : 'Play';
     if (vidScrub && !isScrubbing) vidScrub.value = String(Math.round(progress * 100));
     if (vidSpeed) vidSpeed.textContent = `${speed.toFixed(1)}×`;
   },
 });
+} catch (err) {
+  console.warn('WebGL unavailable, running 2D fallback mode:', err);
+  const c = $('#studio-canvas');
+  if (c) { c.style.background = "#090b10 url('./assets/worlds/1080p/world1_desk.webp') center/cover no-repeat"; }
+  const noop = () => {};
+  worlds3d = new Proxy({ activeKey: 'hero', activeTier: '1080p', qualityPref: 'auto' }, { get: (t, p) => (p in t ? t[p] : noop) });
+}
 
 vidPlay?.addEventListener('click', () => {
   audio.keyClick();
@@ -567,7 +576,7 @@ $('#btn-ltm-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleLtmFocus();
   const fb = $('#btn-ltm-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Screen ⤢'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Screen'; }
   toast(focused ? 'Ultrawide Monitor · Focused Close-Up' : 'LTM Workstation · Wide View');
 });
 document.querySelectorAll('[data-suth-view]').forEach((btn) => btn.addEventListener('click', () => {
@@ -580,7 +589,7 @@ $('#btn-suth-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleSuthFocus();
   const fb = $('#btn-suth-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Screen ⤢'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Screen'; }
   toast(focused ? 'Non-Voice Support Monitor · Focused Close-Up' : 'Sutherland Workstation · Wide View');
 });
 document.querySelectorAll('[data-robo-view]').forEach((btn) => btn.addEventListener('click', () => {
@@ -593,14 +602,14 @@ $('#btn-robo-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleRoboFocus();
   const fb = $('#btn-robo-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus IDE ⤢'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus IDE'; }
   toast(focused ? 'MacBook Pro Java IDE · Focused Close-Up' : 'Robowaves Desk · Wide View');
 });
 $('#btn-museum-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleMuseumFocus();
   const fb = $('#btn-museum-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Gallery ↙' : 'Focus Gallery ↗'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Gallery' : 'Focus Gallery'; }
   toast(focused ? '3D Credential Wall & Contact Phone · Focused' : 'Museum Gallery · Full View');
 });
 
@@ -608,7 +617,7 @@ $('#btn-vault-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleVaultFocus();
   const fb = $('#btn-vault-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Desk ↙' : 'Focus Vault ↗'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Desk' : 'Focus Vault'; }
   toast(focused ? 'Biometric Safe & Library OS · Focused' : 'Passkey Vault · Full View');
 });
 
@@ -616,7 +625,7 @@ $('#btn-exp-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleExpenseFocus();
   const fb = $('#btn-exp-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Desk ↙' : 'Focus Phone ↗'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Desk' : 'Focus Phone'; }
   toast(focused ? 'ExpenseTracker PRO · Phone & GST LCD Focused' : 'ExpenseTracker Workbench · Full View');
 });
 
@@ -624,7 +633,7 @@ $('#btn-jg-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleJobGuardFocus();
   const fb = $('#btn-jg-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Server ↙' : 'Focus OLED ↗'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Full Server' : 'Focus OLED'; }
   toast(focused ? 'JobGuard OLED Telemetry · Focused' : 'JobGuard GPU Server · Full View');
 });
 
@@ -632,7 +641,7 @@ $('#btn-edu-focus')?.addEventListener('click', () => {
   audio.keyClick();
   const focused = worlds3d.toggleEduFocus();
   const fb = $('#btn-edu-focus');
-  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus ⤡' : 'Focus Certificate ⤢'; }
+  if (fb) { fb.classList.toggle('active', focused); fb.textContent = focused ? 'Exit Focus' : 'Focus Certificate'; }
   toast(focused ? 'Anna University B.E. Degree · Focused Close-Up (9.40 CGPA)' : 'Education Folio · Wide View');
 });
 $('#btn-edu-lightbox')?.addEventListener('click', () => {
@@ -656,7 +665,12 @@ function activateWorld(id, opts = {}) {
     worlds3d.setWorld(id);
     if (audio.narrationOn && !opts.fromGuide) startGuideAtWorld(id);
   }
-  railDots.forEach((d) => d.classList.toggle('active', d.dataset.rail === id));
+  railDots.forEach((d) => {
+    const isAct = d.dataset.rail === id;
+    d.classList.toggle('active', isAct);
+    if (isAct) d.setAttribute('aria-current', 'step');
+    else d.removeAttribute('aria-current');
+  });
   if (typeof syncMobileDeck === 'function') syncMobileDeck(id);
 }
 
@@ -679,7 +693,12 @@ function syncScrollWorlds() {
   }
 }
 
-window.addEventListener('scroll', syncScrollWorlds, { passive: true });
+let _scrollRaf = 0;
+function onScrollThrottled() {
+  if (_scrollRaf) return;
+  _scrollRaf = requestAnimationFrame(() => { _scrollRaf = 0; syncScrollWorlds(); });
+}
+window.addEventListener('scroll', onScrollThrottled, { passive: true });
 window.addEventListener('resize', syncScrollWorlds, { passive: true });
 initMotion({ worlds3d, activateWorld });
 railDots.forEach((d) => d.addEventListener('click', () => {
@@ -817,23 +836,29 @@ function toggleCinema() {
 }
 $('#hud-cinema')?.addEventListener('click', () => { toggleCinema(); requestAnimationFrame(() => worlds3d._resize()); });
 
-/* Mobile Controls Drawer Toggle (<= 640px) */
-const mobMenuBtn = $('#hud-menu-btn');
-if (mobMenuBtn) {
-  mobMenuBtn.addEventListener('click', (e) => {
+/* Unified Studio Controls Popover (Desktop + Mobile) */
+const studioBtn = $('#hud-studio-btn');
+if (studioBtn) {
+  studioBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = document.body.classList.toggle('mob-menu-open');
-    mobMenuBtn.setAttribute('aria-expanded', String(open));
-    mobMenuBtn.innerHTML = open ? '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>' : '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>';
+    const open = document.body.classList.toggle('studio-pop-open');
+    studioBtn.setAttribute('aria-expanded', String(open));
+    studioBtn.classList.toggle('active', open);
   });
   document.addEventListener('click', (e) => {
-    if (document.body.classList.contains('mob-menu-open') && !e.target.closest('.hud-top')) {
-      document.body.classList.remove('mob-menu-open');
-      mobMenuBtn.setAttribute('aria-expanded', 'false');
-      mobMenuBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>';
+    if (document.body.classList.contains('studio-pop-open') && !e.target.closest('#studio-popover') && !e.target.closest('#hud-studio-btn')) {
+      document.body.classList.remove('studio-pop-open');
+      studioBtn.setAttribute('aria-expanded', 'false');
+      studioBtn.classList.remove('active');
     }
   });
 }
+$('#hero-work-cta')?.addEventListener('click', (e) => {
+  if (window.innerWidth <= 1024) {
+    e.preventDefault();
+    activateWorld('ltm');
+  }
+});
 
 
 document.querySelectorAll('.frame-card').forEach((card) => {
@@ -861,11 +886,15 @@ document.querySelectorAll('.frame-card').forEach((card) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     lbModal?.classList.remove('open');
+    document.body.classList.remove('studio-pop-open');
+    studioBtn?.setAttribute('aria-expanded', 'false');
+    studioBtn?.classList.remove('active');
     if (freeOrbit) toggleFreeOrbit();
     if (tourActive) stopGuidedNarration(true);
     return;
   }
   if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key.toLowerCase() === 'n') toggleGuidedNarration();
   if (e.key.toLowerCase() === 'l') toggleLamp();
   if (e.key.toLowerCase() === 'd') toggleDaylight();
   if (e.key.toLowerCase() === 't') toggleAutoTour();
@@ -903,15 +932,15 @@ syncLightingUI();
    Zero janky page scroll · 1-finger swipe between 9 worlds · Tap/swipe drawer
    ========================================================================== */
 const MOB_WORLD_META = {
-  hero:       { num: '01 / 09', title: 'Studio Desk — Yogeshwaran' },
-  ltm:        { num: '02 / 09', title: 'LTM — Software Engineer' },
-  sutherland: { num: '03 / 09', title: 'Sutherland — Amazon Support' },
-  robowaves:  { num: '04 / 09', title: 'Robowaves — Java Intern' },
-  education:  { num: '05 / 09', title: 'Anna Univ. — B.E. CSE (9.40)' },
-  jobguard:   { num: '06 / 09', title: 'JobGuard v16.0 — Fraud AI' },
-  expense:    { num: '07 / 09', title: 'ExpenseTracker PRO v1.0.13' },
-  vault:      { num: '08 / 09', title: 'Digital Diary & Library OS' },
-  museum:     { num: '09 / 09', title: '22-Credential 3D Museum' },
+  hero:       { sub: 'Software Engineer at LTM · Chennai', title: 'Yogeshwaran Muthuraman' },
+  ltm:        { sub: 'Enterprise backend & microservices', title: 'LTM — Software Engineer' },
+  sutherland: { sub: 'Amazon Retail Support · Non-voice', title: 'Sutherland' },
+  robowaves:  { sub: 'Java backend & JUnit 5 testing', title: 'Robowaves — Java Intern' },
+  education:  { sub: 'Panimalar · Anna University · 9.40 CGPA', title: 'B.E. Computer Science' },
+  jobguard:   { sub: 'Explainable NLP fraud detection', title: 'JobGuard v16.0.0' },
+  expense:    { sub: 'Spring Boot, FastAPI & OCR mobile app', title: 'ExpenseTracker PRO' },
+  vault:      { sub: 'Passkey diary & JavaFX Library OS', title: 'Digital Diary & Library OS' },
+  museum:     { sub: '22 verified technical credentials', title: 'Certificate Museum' },
 };
 const MOB_WORLD_ORDER = Object.keys(MOB_WORLD_META);
 
@@ -919,7 +948,7 @@ function setMobSheetOpen(open) {
   document.body.classList.toggle('mob-sheet-open', open);
   const btn = $('#mob-sheet-btn');
   const peek = $('#mob-deck-peek');
-  if (btn) btn.textContent = open ? '3D View ↓' : 'Details ↑';
+  if (btn) btn.textContent = open ? 'Close overview' : 'Read overview';
   if (peek) peek.setAttribute('aria-expanded', String(open));
   if (open) {
     const track = $('.story-track');
@@ -931,8 +960,9 @@ function syncMobileDeck(id) {
   const meta = MOB_WORLD_META[id] || MOB_WORLD_META.hero;
   const kEl = $('#mob-peek-kicker');
   const tEl = $('#mob-peek-title');
-  if (kEl) kEl.textContent = `${meta.num} · SWIPE 3D STAGE`;
+  if (kEl) kEl.textContent = meta.sub;
   if (tEl) tEl.textContent = meta.title;
+  document.body.classList.toggle('mob-hero-active', id === 'hero');
   frameSecs.forEach((sec) => sec.classList.toggle('mob-active', sec.dataset.world === id));
   document.querySelectorAll('[data-mob-world]').forEach((b) => {
     const on = b.dataset.mobWorld === id;
@@ -1030,18 +1060,77 @@ document.querySelector('a[href="#world-ltm"]')?.addEventListener('click', (e) =>
   }
 })();
 
-// Readable receipt with the GST split, shown when the calculator is pressed
+// Accessible, DOM-safe GST receipt preview (auto-clears timer, supports Escape, never overlaps mobile deck/narrator)
+let _receiptTimer = null;
+let _receiptKeyHandler = null;
+function closeReceipt() {
+  clearTimeout(_receiptTimer);
+  _receiptTimer = null;
+  if (_receiptKeyHandler) {
+    document.removeEventListener('keydown', _receiptKeyHandler);
+    _receiptKeyHandler = null;
+  }
+  document.getElementById('gst-card')?.remove();
+}
 function showReceipt(key) {
   const r = OCR_SAMPLES[key];
   if (!r) return;
-  document.getElementById('gst-card')?.remove();
-  const card = document.createElement('div');
+  closeReceipt();
+  const card = document.createElement('aside');
   card.id = 'gst-card';
+  card.className = 'gst-receipt-card';
   card.setAttribute('role', 'status');
-  card.style.cssText = 'position:fixed;right:16px;bottom:96px;z-index:60;width:min(300px,calc(100vw - 32px));padding:16px;border-radius:12px;background:#f7f4ec;color:#14161c;font:14px/1.7 ui-monospace,monospace;box-shadow:0 12px 40px #0009;cursor:pointer';
-  const row = ([a, b]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span>${a}</span><span>${b}</span></div>`;
-  card.innerHTML = `<b>${r.merchant}</b><div>${r.date}</div><hr>${r.items.map(row).join('')}<hr><b>${row(['Total', r.total])}</b>`;
-  card.onclick = () => card.remove();
+  card.setAttribute('aria-live', 'polite');
+  card.setAttribute('aria-label', `${r.merchant} GST receipt breakdown`);
+
+  const hdr = document.createElement('div');
+  hdr.className = 'gst-rcpt-head';
+  const titleWrap = document.createElement('div');
+  const titleEl = document.createElement('strong');
+  titleEl.textContent = r.merchant;
+  const dateEl = document.createElement('div');
+  dateEl.className = 'gst-rcpt-date';
+  dateEl.textContent = r.date;
+  titleWrap.append(titleEl, dateEl);
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'gst-rcpt-close';
+  closeBtn.setAttribute('aria-label', 'Close receipt');
+  closeBtn.textContent = 'Close';
+  closeBtn.addEventListener('click', closeReceipt);
+  hdr.append(titleWrap, closeBtn);
+  card.appendChild(hdr);
+
+  card.appendChild(document.createElement('hr'));
+
+  const list = document.createElement('div');
+  list.className = 'gst-rcpt-rows';
+  for (const [label, amt] of r.items) {
+    const row = document.createElement('div');
+    row.className = 'gst-rcpt-row';
+    const s1 = document.createElement('span');
+    s1.textContent = label;
+    const s2 = document.createElement('span');
+    s2.textContent = amt;
+    row.append(s1, s2);
+    list.appendChild(row);
+  }
+  card.appendChild(list);
+
+  card.appendChild(document.createElement('hr'));
+
+  const tot = document.createElement('div');
+  tot.className = 'gst-rcpt-row gst-rcpt-total';
+  const tl = document.createElement('strong');
+  tl.textContent = 'Total';
+  const ta = document.createElement('strong');
+  ta.textContent = r.total;
+  tot.append(tl, ta);
+  card.appendChild(tot);
+
   document.body.appendChild(card);
-  setTimeout(() => card.remove(), 7000);
+  _receiptKeyHandler = (e) => { if (e.key === 'Escape') closeReceipt(); };
+  document.addEventListener('keydown', _receiptKeyHandler);
+  _receiptTimer = setTimeout(closeReceipt, 8000);
 }
