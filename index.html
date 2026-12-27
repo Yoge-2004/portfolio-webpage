@@ -87,11 +87,12 @@
 
   <link rel="stylesheet" href="./css/studio3d.css">
 </head>
-<body>
+<body class="mob-hero-active">
+  <a class="skip-link" href="#main-content">Skip to portfolio content</a>
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Fixed Full-Viewport Three.js WebGL 6-World Engine -->
-  <canvas id="studio-canvas" aria-label="Interactive 9-world Three.js 3D developer portfolio"></canvas>
+  <canvas id="studio-canvas" role="img" aria-label="Interactive 9-world Three.js 3D developer portfolio"></canvas>
 
   <!-- 3D-Projected Interactive Real-Object Hotspots -->
   <div class="world-pins" id="world-pins" aria-label="Interactive 3D Objects"></div>
@@ -99,62 +100,68 @@
 <!-- Minimal Top HUD -->
   <header class="hud-top">
     <div class="hud-group">
-      <a class="pill" href="#world-hero">
+      <a class="pill brand-pill" href="#world-hero">
         <span class="live-dot" aria-hidden="true"></span>
         <span>Yogeshwaran</span>
-        <span class="mono muted pill--hide-sm" style="font-size:11px;">LTM · 9.40 CGPA</span>
-        <span class="mono accent pill--hide-sm" id="hud-disc" style="font-size:11px;">0/9 Explored</span>
+        <span class="muted pill--hide-sm" style="font-size:12px;">Software Engineer</span>
       </a>
     </div>
-    <div class="hud-group">
-      <button type="button" class="pill mono" id="vid-qual" title="Adaptive Display Resolution (Auto / 4K / 1080p / 720p / 480p / 320p / 240p / 144p)">Auto · 1080P</button>
-      <button type="button" class="pill" id="hud-narrate" title="Toggle Studio Voice Narration for Each 3D World (N)">Narrate</button>
-      <a class="pill" href="./assets/docs/resume.pdf" download="Yogeshwaran_Muthuraman_Resume.pdf" style="text-decoration:none">Resume ↓</a>
-      <button type="button" class="pill active" id="hud-lamp" title="Toggle 3D Studio Lamp (L)">Lamp: On</button>
-      <button type="button" class="pill pill--hide-sm" id="hud-day" title="Toggle Morning Daylight (D)">Daylight</button>
-      <button type="button" class="pill pill--hide-sm" id="hud-tour" title="Hands-Free 9-World Narrated Cinematic Tour (T)">Auto-Tour</button>
-      <button type="button" class="pill pill--hide-sm" id="hud-audio" title="Toggle Generative Lo-Fi Studio Ambience">Audio</button>
-      <button type="button" class="pill" id="hud-cinema" title="Hide Panels for 100% Full-Screen 3D Video (C)">Cinema</button>
-      <button type="button" class="pill" id="hud-orbit" title="Drag & Zoom Current 3D World Freely">3D Orbit</button>
-      <a class="pill pill--hi" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <button type="button" class="pill mob-menu-btn" id="hud-menu-btn" aria-label="Toggle Studio Controls" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
+    <div class="hud-group hud-actions">
+      <button type="button" class="pill" id="hud-narrate" title="Guided voice walkthrough of all worlds (N)">Narrate</button>
+      <button type="button" class="pill" id="hud-studio-btn" aria-expanded="false" aria-controls="studio-popover" title="Lighting, quality, audio, and view controls">
+        <span>Studio</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+      </button>
+      <a class="pill pill--hi" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <div class="studio-popover" id="studio-popover" role="region" aria-label="Studio controls">
+      <div class="studio-pop-grid">
+        <button type="button" class="pill active" id="hud-lamp" title="Toggle 3D Studio Lamp (L)">Lamp: On</button>
+        <button type="button" class="pill" id="hud-day" title="Toggle Morning Daylight (D)">Daylight</button>
+        <button type="button" class="pill" id="hud-audio" title="Toggle Studio Ambience">Audio</button>
+        <button type="button" class="pill" id="hud-cinema" title="Hide Panels for Full-Screen View (C)">Cinema</button>
+        <button type="button" class="pill" id="hud-orbit" title="Drag and Zoom Current 3D World">3D Orbit</button>
+        <button type="button" class="pill mono" id="vid-qual" title="Display Resolution">Auto · 1080P</button>
+      </div>
     </div>
   </header>
 
   <!-- Right-Side 6-World 3D Station Rail -->
   <nav class="rail" aria-label="9 Unique 3D Worlds">
-    <button type="button" class="rail-dot active" data-rail="hero" title="01 · 3D Architect Desk"></button>
-    <button type="button" class="rail-dot" data-rail="ltm" title="02 · LTM Software Engineer"></button>
-    <button type="button" class="rail-dot" data-rail="sutherland" title="03 · Sutherland Amazon Retail Support (Non-Voice)"></button>
-    <button type="button" class="rail-dot" data-rail="robowaves" title="04 · Robowaves Java Developer Intern"></button>
-    <button type="button" class="rail-dot" data-rail="education" title="05 · Panimalar B.E. CSE (9.40 CGPA)"></button>
-    <button type="button" class="rail-dot" data-rail="jobguard" title="06 · JobGuard v16.0.0 Explainable Fraud AI"></button>
-    <button type="button" class="rail-dot" data-rail="expense" title="07 · ExpenseTracker PRO v1.0.13"></button>
-    <button type="button" class="rail-dot" data-rail="vault" title="08 · Digital Diary Vault & Library OS"></button>
-    <button type="button" class="rail-dot" data-rail="museum" title="09 · Obsidian Certificate Museum"></button>
+    <button type="button" class="rail-dot active" aria-current="step" data-rail="hero" aria-label="01 · 3D Architect Desk" title="01 · 3D Architect Desk"></button>
+    <button type="button" class="rail-dot" data-rail="ltm" aria-label="02 · LTM Software Engineer" title="02 · LTM Software Engineer"></button>
+    <button type="button" class="rail-dot" data-rail="sutherland" aria-label="03 · Sutherland Amazon Retail Support (Non-Voice)" title="03 · Sutherland Amazon Retail Support (Non-Voice)"></button>
+    <button type="button" class="rail-dot" data-rail="robowaves" aria-label="04 · Robowaves Java Developer Intern" title="04 · Robowaves Java Developer Intern"></button>
+    <button type="button" class="rail-dot" data-rail="education" aria-label="05 · Panimalar B.E. CSE (9.40 CGPA)" title="05 · Panimalar B.E. CSE (9.40 CGPA)"></button>
+    <button type="button" class="rail-dot" data-rail="jobguard" aria-label="06 · JobGuard v16.0.0 Explainable Fraud AI" title="06 · JobGuard v16.0.0 Explainable Fraud AI"></button>
+    <button type="button" class="rail-dot" data-rail="expense" aria-label="07 · ExpenseTracker PRO v1.0.13" title="07 · ExpenseTracker PRO v1.0.13"></button>
+    <button type="button" class="rail-dot" data-rail="vault" aria-label="08 · Digital Diary Vault & Library OS" title="08 · Digital Diary Vault & Library OS"></button>
+    <button type="button" class="rail-dot" data-rail="museum" aria-label="09 · Obsidian Certificate Museum" title="09 · Obsidian Certificate Museum"></button>
   </nav>
 
   <!-- 6 UNIQUE 3D WORLDS ON SCROLL WITH CRISP VECTOR DETAIL PANELS & LIVE INTERACTIVE LABS -->
-  <main class="story-track">
+  <div class="hero-editorial" aria-label="Portfolio introduction">
+        <h1 class="hero-title">Yogeshwaran Muthuraman</h1>
+        <p class="hero-lead">Software Engineer at LTM in Chennai. I build Java backend services, full-stack apps, and fraud-detection models.</p>
+        <div class="hero-cta-row">
+          <a class="pill pill--hi" href="#world-ltm" id="hero-work-cta">See my work</a>
+          <button type="button" class="pill" data-copy-email>Copy email</button>
+        </div>
+      </div>
 
-    <!-- WORLD 01 · 100% UNOBSTRUCTED 3D STUDIO DESK (CONTENT INTEGRATED DIRECTLY INSIDE 3D MONITOR FRAME) -->
+  <main class="story-track" id="main-content">
+
+    <!-- WORLD 01 · STUDIO DESK OPENING -->
     <section class="frame-sec frame-sec--hero frame-sec--hero-pure" id="world-hero" data-world="hero">
-      <article class="frame-card hero-mobile-card" aria-label="Portfolio Introduction">
-        <span class="kicker">WORLD 01 / 09 · STUDIO DESK</span>
-        <h1 class="h1">Yogeshwaran Muthuraman</h1>
-        <p class="desc">Software Engineer at LTM · B.E. CSE (9.40 CGPA) · ICISD'26 Researcher. Scroll to explore 9 interactive 3D worlds.</p>
-        <div class="grid3-kpi">
-          <div class="kpi"><strong style="color:#f87171;">98.45%</strong><span>JobGuard AI</span></div>
-          <div class="kpi"><strong style="color:#60c0fc;">1,425+</strong><span>Auto Tests</span></div>
-          <div class="kpi"><strong style="color:#34d89c;">9.40/10</strong><span>B.E. CSE</span></div>
+      <article class="frame-card hero-mobile-card" aria-label="Portfolio overview">
+        <h2 class="h2">Yogeshwaran Muthuraman</h2>
+        <p class="desc">Software Engineer at LTM in Chennai. B.E. CSE (9.40 CGPA, Anna University) and ICISD'26 researcher. I build Java microservices, full-stack web and mobile apps, and explainable fraud-detection models.</p>
+        <div class="chip-row">
+          <button type="button" class="chip" data-copy-email>Copy email</button>
+          <a class="chip" href="./assets/docs/resume.pdf" download="Yogeshwaran_Muthuraman_Resume.pdf">Download resume</a>
+          <a class="chip" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </article>
-      <div class="hero-pure-dock">
-        <a class="pill pill--hi" href="#world-ltm">Enter World 02 ↓</a>
-        <button type="button" class="pill" id="btn-mon-scroll">Scroll Monitor ↕</button>
-        <button type="button" class="pill" data-copy-email>Copy Email</button>
-        <a class="pill" href="./assets/docs/resume.pdf" download="Yogeshwaran_Muthuraman_Resume.pdf" style="text-decoration:none">Download Resume</a>
-      </div>
     </section>
 
     <!-- WORLD 02 · LTM — SOFTWARE ENGINEER -->
@@ -181,7 +188,7 @@
           <button type="button" class="chip active" data-ltm-view="0">Microservices</button>
           <button type="button" class="chip" data-ltm-view="1">CI/CD Pipeline</button>
           <button type="button" class="chip" data-ltm-view="2">Cluster Telemetry</button>
-          <button type="button" class="chip" id="btn-ltm-focus">Focus Screen ⤢</button>
+          <button type="button" class="chip" id="btn-ltm-focus">Focus Screen</button>
         </div>
       </div>
     </section>
@@ -210,7 +217,7 @@
           <button type="button" class="chip active" data-suth-view="0">Live Chat Queue</button>
           <button type="button" class="chip" data-suth-view="1">SLA &amp; Escalations</button>
           <button type="button" class="chip" data-suth-view="2">Shift Analytics</button>
-          <button type="button" class="chip" id="btn-suth-focus">Focus Screen ⤢</button>
+          <button type="button" class="chip" id="btn-suth-focus">Focus Screen</button>
         </div>
       </div>
     </section>
@@ -239,7 +246,7 @@
           <button type="button" class="chip active" data-robo-view="0">OrderService.java</button>
           <button type="button" class="chip" data-robo-view="1">Stream &amp; Optional</button>
           <button type="button" class="chip" data-robo-view="2">JUnit 5 Tests</button>
-          <button type="button" class="chip" id="btn-robo-focus">Focus IDE ⤢</button>
+          <button type="button" class="chip" id="btn-robo-focus">Focus IDE</button>
         </div>
       </div>
     </section>
@@ -275,7 +282,7 @@
           </div>
         </div>
         <div class="chip-row" style="margin-top:12px;">
-          <button type="button" class="chip" id="btn-edu-focus">Focus Certificate ⤢</button>
+          <button type="button" class="chip" id="btn-edu-focus">Focus Certificate</button>
           <button type="button" class="chip" id="btn-edu-lightbox">Inspect Full Certificate</button>
         </div>
       </div>
@@ -298,7 +305,7 @@
       <div class="frame-card frame-card--wide">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="kicker">WORLD 06 / 09 · 3D DUAL-FAN GPU AI SERVER &amp; LIVE OLED TELEMETRY</div>
-          <div class="chip-row"><button type="button" class="chip" id="btn-jg-focus">Focus OLED ↗</button><a class="chip" href="https://github.com/Yoge-2004/fake-job-detection-python" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></div>
+          <div class="chip-row"><button type="button" class="chip" id="btn-jg-focus">Focus OLED</button><a class="chip" href="https://github.com/Yoge-2004/fake-job-detection-python" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
         </div>
         <h2 class="h2">JobGuard v16.0.0 — Explainable Fraud AI</h2>
         <p class="desc">
@@ -335,7 +342,7 @@
       <div class="frame-card frame-card--wide">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="kicker">WORLD 07 / 09 · 3D FLATBED SCANNER, RECEIPT, ANDROID PHONE &amp; CALCULATOR</div>
-          <div class="chip-row"><button type="button" class="chip" id="btn-exp-focus">Focus Phone ↗</button><a class="chip" href="https://github.com/Yoge-2004/expense-tracker" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></div>
+          <div class="chip-row"><button type="button" class="chip" id="btn-exp-focus">Focus Phone</button><a class="chip" href="https://github.com/Yoge-2004/expense-tracker" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
         </div>
         <h2 class="h2">ExpenseTracker PRO v1.0.13</h2>
         <p class="desc">
@@ -374,7 +381,7 @@
             <button type="button" class="chip active" data-vtab="diary">Passkey Vault</button>
             <button type="button" class="chip" data-vtab="library">Library OS v3.4</button>
             <button type="button" class="chip" data-vtab="terminal">zsh Terminal</button>
-            <button type="button" class="chip" id="btn-vault-focus">Focus Vault ↗</button>
+            <button type="button" class="chip" id="btn-vault-focus">Focus Vault</button>
           </div>
         </div>
 
@@ -384,7 +391,7 @@
             <h2 class="h2">Digital Diary — Hardware Passkey Vault</h2>
             <div style="display:flex;gap:6px;align-items:center;">
               <span class="tag tag--hi" id="v-status">LOCKED</span>
-              <a class="chip" href="https://github.com/Yoge-2004/digital-diary-application" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              <a class="chip" href="https://github.com/Yoge-2004/digital-diary-application" target="_blank" rel="noopener noreferrer">Repo</a>
             </div>
           </div>
           <p class="desc">
@@ -397,7 +404,7 @@
                 <button type="button" data-v-key="1">1</button><button type="button" data-v-key="2">2</button><button type="button" data-v-key="3">3</button>
                 <button type="button" data-v-key="4">4</button><button type="button" data-v-key="5">5</button><button type="button" data-v-key="6">6</button>
                 <button type="button" data-v-key="7">7</button><button type="button" data-v-key="8">8</button><button type="button" data-v-key="9">9</button>
-                <button type="button" data-v-key="c">CLR</button><button type="button" data-v-key="0">0</button><button type="button" data-v-key="b">⌫</button>
+                <button type="button" data-v-key="c">CLR</button><button type="button" data-v-key="0">0</button><button type="button" data-v-key="b">DEL</button>
               </div>
             </div>
             <div class="box" style="display:flex;flex-direction:column;gap:10px;">
@@ -414,7 +421,7 @@
         <div data-vpanel="library" style="display:none;flex-direction:column;gap:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <h2 class="h2">Library OS v3.4.0 — Multi-Branch Isolation</h2>
-            <a class="chip" href="https://github.com/Yoge-2004/lms-javafx" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a class="chip" href="https://github.com/Yoge-2004/lms-javafx" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
           <p class="desc">
             <strong>Java 26 + JavaFX 26</strong> cross-platform desktop suite with Global Registry + Branch-Scoped Operational Data isolation, circulation, fines, invoices, backups, and DB mirroring:
@@ -440,7 +447,7 @@
           <div class="term-out" id="wb-term-out"></div>
           <div class="term-in">
             <span style="color:#10b981;">$ ~</span>
-            <input type="text" id="wb-term-in" placeholder="Type whoami, career, projects, paper, lamp, daylight..." autocomplete="off" spellcheck="false">
+            <input type="text" id="wb-term-in" aria-label="Interactive zsh portfolio terminal command input" placeholder="Type whoami, career, projects, paper, lamp, daylight..." autocomplete="off" spellcheck="false">
           </div>
           <div class="chip-row">
             <button type="button" class="chip" data-tcmd="whoami">whoami</button>
@@ -470,7 +477,7 @@
       <div class="frame-card frame-card--wide">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="kicker">WORLD 09 / 09 · 22-CREDENTIAL 3D MUSEUM GALLERY &amp; CONTACT</div>
-          <button type="button" class="chip" id="btn-museum-focus">Focus Gallery ↗</button>
+          <button type="button" class="chip" id="btn-museum-focus">Focus Gallery</button>
         </div>
         <h2 class="h2">22 Verified Credentials &amp; Direct Contact</h2>
         <p class="desc">
@@ -488,10 +495,10 @@
             <div class="mono accent" id="gh-stats-pill" style="font-size:12px;">GitHub @Yoge-2004</div>
           </div>
           <div class="chip-row">
-            <a class="pill pill--hi" href="mailto:yogeshwaranmuthuraman56@gmail.com">Send Email ↗</a>
+            <a class="pill pill--hi" href="mailto:yogeshwaranmuthuraman56@gmail.com">Send Email</a>
             <button type="button" class="pill" data-copy-email>Copy Email</button>
-            <a class="pill" href="./assets/docs/resume.pdf" download="Yogeshwaran_Muthuraman_Resume.pdf" style="text-decoration:none">Download Resume</a>
-            <a class="pill" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="pill" href="./assets/docs/resume.pdf" download="Yogeshwaran_Muthuraman_Resume.pdf">Download Resume</a>
+            <a class="pill" href="https://github.com/Yoge-2004" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
@@ -502,30 +509,30 @@
   <!-- Native Mobile & Tablet Full-Screen 3D World Deck + Collapsible Bottom Sheet Controls (<= 1024px only) -->
   <div class="mob-sheet-backdrop" id="mob-sheet-backdrop" aria-hidden="true"></div>
   <aside class="mob-deck" id="mob-deck" aria-label="Mobile 3D World Navigator">
-    <div class="mob-deck-peek" id="mob-deck-peek" role="button" tabindex="0" aria-expanded="false" aria-label="Expand world details">
+    <div class="mob-deck-peek" id="mob-deck-peek" role="button" tabindex="0" aria-expanded="false" aria-label="Read overview">
       <div class="mob-handle" aria-hidden="true"></div>
       <div class="mob-peek-row">
         <div class="mob-peek-info">
-          <span class="mono mob-peek-kicker" id="mob-peek-kicker">01 / 09 · SWIPE 3D STAGE</span>
-          <strong class="mob-peek-title" id="mob-peek-title">Studio Desk — Yogeshwaran</strong>
+          <span class="mob-peek-kicker" id="mob-peek-kicker">Software Engineer at LTM · Chennai</span>
+          <strong class="mob-peek-title" id="mob-peek-title">Yogeshwaran Muthuraman</strong>
         </div>
-        <button type="button" class="pill pill--hi mob-sheet-btn" id="mob-sheet-btn">Details ↑</button>
+        <button type="button" class="pill pill--hi mob-sheet-btn" id="mob-sheet-btn">Read overview</button>
       </div>
     </div>
     <nav class="mob-world-nav" aria-label="Switch 3D Worlds">
-      <button type="button" class="mob-nav-arrow" id="mob-prev" aria-label="Previous 3D World">‹</button>
+      <button type="button" class="mob-nav-arrow" id="mob-prev" aria-label="Previous world"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg></button>
       <div class="mob-world-pills" id="mob-world-pills">
-        <button type="button" class="mob-wpill active" data-mob-world="hero">01 Desk</button>
-        <button type="button" class="mob-wpill" data-mob-world="ltm">02 LTM</button>
-        <button type="button" class="mob-wpill" data-mob-world="sutherland">03 Sutherland</button>
-        <button type="button" class="mob-wpill" data-mob-world="robowaves">04 Robowaves</button>
-        <button type="button" class="mob-wpill" data-mob-world="education">05 Education</button>
-        <button type="button" class="mob-wpill" data-mob-world="jobguard">06 JobGuard</button>
-        <button type="button" class="mob-wpill" data-mob-world="expense">07 Expense</button>
-        <button type="button" class="mob-wpill" data-mob-world="vault">08 Vault</button>
-        <button type="button" class="mob-wpill" data-mob-world="museum">09 Museum</button>
+        <button type="button" class="mob-wpill active" data-mob-world="hero">Desk</button>
+        <button type="button" class="mob-wpill" data-mob-world="ltm">LTM</button>
+        <button type="button" class="mob-wpill" data-mob-world="sutherland">Sutherland</button>
+        <button type="button" class="mob-wpill" data-mob-world="robowaves">Robowaves</button>
+        <button type="button" class="mob-wpill" data-mob-world="education">Education</button>
+        <button type="button" class="mob-wpill" data-mob-world="jobguard">JobGuard</button>
+        <button type="button" class="mob-wpill" data-mob-world="expense">Expense</button>
+        <button type="button" class="mob-wpill" data-mob-world="vault">Vault</button>
+        <button type="button" class="mob-wpill" data-mob-world="museum">Museum</button>
       </div>
-      <button type="button" class="mob-nav-arrow" id="mob-next" aria-label="Next 3D World">›</button>
+      <button type="button" class="mob-nav-arrow" id="mob-next" aria-label="Next world"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button>
     </nav>
   </aside>
 
@@ -536,8 +543,8 @@
       <div class="modal-foot">
         <span class="mono" id="lb-title" style="font-size:12.5px;"></span>
         <div style="display:flex;gap:8px;">
-          <button type="button" class="pill" id="lb-prev" style="height:32px;">← Prev</button>
-          <button type="button" class="pill" id="lb-next" style="height:32px;">Next →</button>
+          <button type="button" class="pill" id="lb-prev" style="height:32px;">Prev</button>
+          <button type="button" class="pill" id="lb-next" style="height:32px;">Next</button>
           <button type="button" class="pill pill--hi" id="lb-close" style="height:32px;">Close</button>
         </div>
       </div>
@@ -556,7 +563,7 @@
         <button type="button" class="narr-btn" id="narr-pause" title="Pause / Resume Guide" aria-label="Pause or Resume"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.8"/><rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.8"/></svg></button>
         <button type="button" class="narr-btn" id="narr-next" title="Next World" aria-label="Next World"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button>
         <button type="button" class="narr-btn narr-btn--wide active" id="narr-auto" title="Auto-advance through all 9 worlds">Auto-Guide: On</button>
-        <button type="button" class="narr-btn" id="narr-close" title="Stop Narration" aria-label="Close Guide"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+        <button type="button" class="narr-btn" id="narr-close" title="Stop Narration" aria-label="Close Guide"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
       </div>
     </div>
     <p class="narrator-caption" id="narrator-caption"></p>
