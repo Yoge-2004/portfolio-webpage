@@ -1,0 +1,22 @@
+name: Build World 1 Binary Assets
+on:
+  push:
+    paths:
+      - '.github/workflows/build-world1-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet numpy pillow && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - run: python3 scripts/build_world1_assets.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f scripts/build_world1_assets.py
+          git add assets/videos/world1_idle.mp4 assets/videos/world1_desk.mp4 assets/worlds/*/world1_desk.webp assets/worlds/*/world1_desk_b.webp
+          git commit -m "assets: add 12s additive steam loop and 4K-derived world1 frames"
+          git push origin main
