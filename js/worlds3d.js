@@ -88,6 +88,8 @@ const FRAG_SHADER = /* glsl */ `
   uniform sampler2D uTexA;
   uniform sampler2D uTexB;
   uniform sampler2D uTexC;
+  uniform sampler2D uSteamVid;
+  uniform float uHasSteamVid;
   uniform float uLtmView;
   uniform float uLtmLampOff;
   uniform float uLtmBadgeSpot;
@@ -159,8 +161,9 @@ const FRAG_SHADER = /* glsl */ `
 
   // True 5-tap AMD FidelityFX Contrast-Adaptive Sharpening (CAS) with dynamic native texel size
   vec3 sampleCrisp(sampler2D tex, vec2 uv, float amt) {
-    vec2 px = uTexelSize;
     vec3 c = texture2D(tex, uv).rgb;
+    if (uSharpness <= 0.01 || amt <= 0.01) return c;
+    vec2 px = uTexelSize;
     vec3 n = texture2D(tex, uv + vec2(0.0, px.y)).rgb;
     vec3 s = texture2D(tex, uv - vec2(0.0, px.y)).rgb;
     vec3 e = texture2D(tex, uv + vec2(px.x, 0.0)).rgb;
@@ -177,10 +180,8 @@ const FRAG_SHADER = /* glsl */ `
   }
 
   void main() {
-    vec3 colA = (uWorldId < 0.5) ? texture2D(uTexA, vUv).rgb : sampleCrisp(uTexA, vUv, 0.48);
-    vec3 colB = (uMix > 0.001 || uPhoneAwake > 0.001 || uLtmView > 0.001 || uSuthView > 0.001 || uRoboView > 0.001)
-      ? sampleCrisp(uTexB, vUv, 0.58)
-      : texture2D(uTexB, vUv).rgb;
+    vec3 colA = texture2D(uTexA, vUv).rgb;
+    vec3 colB = vec3(0.0);
     vec3 col = colA;
     vec4 keepScreen = vec4(0.0);
 
@@ -204,38 +205,29 @@ const FRAG_SHADER = /* glsl */ `
         colA = mix(colA, sampleCrisp(uTexA, vUv, 0.45), inMon * 0.90);
       }
 
-      // Live 60 FPS real photographic coffee steam ONLY on Stage 1 (unzoomed mug), strictly masked to real bright steam wisps (ZERO oval box!)
-      float steamGate = 1.0 - smoothstep(0.01, 0.09, uMonZoom);
+      // Composite pure-black 12s seamless looping steam video (256x384) additively onto crisp 4K/QHD WebP wall
+      // so the slate wall, lamp & monitor text stay 100% razor-sharp with ZERO rectangle seam!
+      float idleGate = (1.0 - smoothstep(0.01, 0.06, uMonZoom)) * uHasSteamVid;
+      if (uMix > 0.001) colB = texture2D(uTexB, vUv).rgb;
       vec3 steamOff = colB;
-      if (steamGate > 0.001) {
-        float maskX = smoothstep(0.515, 0.535, vUv.x) * (1.0 - smoothstep(0.585, 0.602, vUv.x));
-        float maskY = smoothstep(0.392, 0.404, vUv.y) * (1.0 - smoothstep(0.560, 0.605, vUv.y));
-        float baseLuma = dot(colA, vec3(0.299, 0.587, 0.114));
-        float lumaGate = smoothstep(0.11, 0.24, baseLuma);
-        float steamMask = maskX * maskY * lumaGate * steamGate * (1.0 - inMon);
-        if (steamMask > 0.001) {
-          float flowSpd = 0.48 + uSteamBoost * 0.35;
-          float p0 = fract(uTime * flowSpd);
-          float p1 = fract(uTime * flowSpd + 0.5);
-          float wBlend = abs(2.0 * p0 - 1.0);
-          float rise = 0.052 + uSteamBoost * 0.024;
-          float swayAmp = 0.0085 + uSteamBoost * 0.005;
-          float sway0 = sin(vUv.y * 44.0 - uTime * 3.0) * swayAmp * (0.35 + p0 * 0.65);
-          float sway1 = sin(vUv.y * 44.0 - uTime * 3.0 + 3.14159) * swayAmp * (0.35 + p1 * 0.65);
-          vec2 uv0 = vUv + vec2(sway0, -p0 * rise) * steamMask;
-          vec2 uv1 = vUv + vec2(sway1, -p1 * rise) * steamMask;
-          vec3 sA = mix(texture2D(uTexA, uv0).rgb, texture2D(uTexA, uv1).rgb, wBlend);
-          float puff = 1.0 + uSteamBoost * 0.30 * (1.0 - wBlend * 0.5);
-          colA = mix(colA, sA * puff, steamMask);
-          vec3 sB = mix(texture2D(uTexB, uv0).rgb, texture2D(uTexB, uv1).rgb, wBlend);
-          steamOff = mix(colB, sB * puff, steamMask);
+      if (idleGate > 0.001) {
+        vec2 pUv = vec2((vUv.x - 0.50200) / 0.09500, (vUv.y - 0.39100) / 0.24500);
+        if (pUv.x >= 0.0 && pUv.x <= 1.0 && pUv.y >= 0.0 && pUv.y <= 1.0) {
+          float feathX = smoothstep(0.0, 0.12, pUv.x) * (1.0 - smoothstep(0.88, 1.0, pUv.x));
+          float feathY = smoothstep(0.0, 0.08, pUv.y) * (1.0 - smoothstep(0.86, 1.0, pUv.y));
+          float patchMask = feathX * feathY * idleGate * (1.0 - inMon);
+          vec3 sv = texture2D(uSteamVid, pUv).rgb;
+          float steamAmt = max(0.0, dot(sv, vec3(0.299, 0.587, 0.114)) - 0.025) * patchMask;
+          float boost = 1.0 + uSteamBoost * 0.55;
+          colA += vec3(0.96, 0.94, 0.90) * (steamAmt * 0.62 * boost);
+          steamOff = colB + vec3(0.82, 0.86, 0.92) * (steamAmt * 0.32 * boost);
         }
       }
 
-      // Lamp ON/OFF: physically turns OFF glowing tungsten bulb & dims desk/wall across BOTH Stage 1 AND Stage 2!
+      // Lamp ON/OFF: physically turns OFF glowing tungsten bulb & dims desk/wall smoothly across Stage 1 -> Stage 2
       float bulbGlow = smoothstep(0.45, 0.85, colA.r) * smoothstep(0.38, 0.78, colA.g);
       vec3 stage2Off = colA * mix(vec3(0.28, 0.34, 0.44), vec3(0.10, 0.12, 0.16), bulbGlow);
-      vec3 dimmedDesk = mix(steamOff, stage2Off, smoothstep(0.0, 0.02, uMonZoom));
+      vec3 dimmedDesk = mix(steamOff, stage2Off, smoothstep(0.02, 0.18, uMonZoom));
       col = mix(colA, dimmedDesk, m * (1.0 - inMon));
 
       float lampBreath = (1.0 - smoothstep(0.02, 0.10, uMonZoom)) * (1.0 - uMix) * (1.0 - inMon) * (0.025 * sin(uTime * 1.6) * exp(-dLamp * dLamp * 5.0));
@@ -246,12 +238,17 @@ const FRAG_SHADER = /* glsl */ `
       // Ultrawide monitor inner glass mask (u: 0.328..0.675, v: 0.466..0.811)
       float inLtmMon = smoothstep(0.326, 0.333, vUv.x) * (1.0 - smoothstep(0.671, 0.678, vUv.x))
                      * smoothstep(0.465, 0.474, vUv.y) * (1.0 - smoothstep(0.805, 0.814, vUv.y));
-      vec3 cA = inLtmMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.15) : colA;
-      vec3 cB = inLtmMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.15) : colB;
-      vec3 cC = inLtmMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uLtmView, 0.0, 1.0);
       float v2 = clamp(uLtmView - 1.0, 0.0, 1.0);
-      col = mix(mix(cA, cB, v1), cC, v2);
+      col = (v1 < 0.999 && v2 < 0.999) ? (inLtmMon > 0.02 ? sampleCrisp(uTexA, vUv, 0.95) : colA) : vec3(0.0);
+      if (v1 > 0.001 && v2 < 0.999) {
+        vec3 cB = inLtmMon > 0.02 ? sampleCrisp(uTexB, vUv, 0.95) : texture2D(uTexB, vUv).rgb;
+        col = mix(col, cB, v1);
+      }
+      if (v2 > 0.001) {
+        vec3 cC = inLtmMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
+        col = mix(col, cC, v2);
+      }
 
       // 60 FPS subtle live telemetry shimmer sweeping across the active ultrawide monitor
       if (inLtmMon > 0.01) {
@@ -279,12 +276,17 @@ const FRAG_SHADER = /* glsl */ `
       // Monitor inner glass mask (u: 0.335..0.713, v: 0.399..0.858)
       float inSuthMon = smoothstep(0.333, 0.340, vUv.x) * (1.0 - smoothstep(0.708, 0.715, vUv.x))
                       * smoothstep(0.398, 0.408, vUv.y) * (1.0 - smoothstep(0.852, 0.860, vUv.y));
-      vec3 cA = inSuthMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.15) : colA;
-      vec3 cB = inSuthMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.15) : colB;
-      vec3 cC = inSuthMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uSuthView, 0.0, 1.0);
       float v2 = clamp(uSuthView - 1.0, 0.0, 1.0);
-      col = mix(mix(cA, cB, v1), cC, v2);
+      col = (v1 < 0.999 && v2 < 0.999) ? (inSuthMon > 0.02 ? sampleCrisp(uTexA, vUv, 0.95) : colA) : vec3(0.0);
+      if (v1 > 0.001 && v2 < 0.999) {
+        vec3 cB = inSuthMon > 0.02 ? sampleCrisp(uTexB, vUv, 0.95) : texture2D(uTexB, vUv).rgb;
+        col = mix(col, cB, v1);
+      }
+      if (v2 > 0.001) {
+        vec3 cC = inSuthMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
+        col = mix(col, cC, v2);
+      }
 
       // 60 FPS subtle emerald/cyan live-queue telemetry sweep across monitor glass
       if (inSuthMon > 0.01) {
@@ -312,12 +314,17 @@ const FRAG_SHADER = /* glsl */ `
       // Space Black MacBook Pro tilted inner glass mask (u: 0.588..0.948, v: 0.434..0.922)
       float inRoboMon = smoothstep(0.586, 0.594, vUv.x) * (1.0 - smoothstep(0.942, 0.950, vUv.x))
                       * smoothstep(0.432, 0.442, vUv.y) * (1.0 - smoothstep(0.914, 0.924, vUv.y));
-      vec3 cA = inRoboMon > 0.02 ? sampleCrisp(uTexA, vUv, 1.10) : colA;
-      vec3 cB = inRoboMon > 0.02 ? sampleCrisp(uTexB, vUv, 1.10) : colB;
-      vec3 cC = inRoboMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
       float v1 = clamp(uRoboView, 0.0, 1.0);
       float v2 = clamp(uRoboView - 1.0, 0.0, 1.0);
-      col = mix(mix(cA, cB, v1), cC, v2);
+      col = (v1 < 0.999 && v2 < 0.999) ? (inRoboMon > 0.02 ? sampleCrisp(uTexA, vUv, 0.95) : colA) : vec3(0.0);
+      if (v1 > 0.001 && v2 < 0.999) {
+        vec3 cB = inRoboMon > 0.02 ? sampleCrisp(uTexB, vUv, 0.95) : texture2D(uTexB, vUv).rgb;
+        col = mix(col, cB, v1);
+      }
+      if (v2 > 0.001) {
+        vec3 cC = inRoboMon > 0.02 ? sampleCrisp(uTexC, vUv, 0.55) : texture2D(uTexC, vUv).rgb;
+        col = mix(col, cC, v2);
+      }
 
       // 60 FPS subtle IDE code-cursor sheen across MacBook glass
       if (inRoboMon > 0.01) {
@@ -393,19 +400,19 @@ const FRAG_SHADER = /* glsl */ `
     // WORLD 6 · EXPENSETRACKER WORKBENCH: Crisp Sharpening + Independent Flatbed Scan Sweep + Phone Wake
     else if (uWorldId < 6.5) {
       colA = sampleCrisp(uTexA, vUv, 0.36);
-      colB = sampleCrisp(uTexB, vUv, 0.36);
+      if (uMix > 0.001 || uPhoneAwake > 0.001) colB = sampleCrisp(uTexB, vUv, 0.36);
       // Mask Android phone region strictly (u: 0.38..0.52, v: 0.42..0.76) so Phone Wake toggles ONLY the phone!
       float pMask = smoothstep(0.37, 0.40, vUv.x) * (1.0 - smoothstep(0.50, 0.53, vUv.x))
                   * smoothstep(0.40, 0.44, vUv.y) * (1.0 - smoothstep(0.74, 0.78, vUv.y));
       col = mix(colA, colB, clamp(uMix * (1.0 - pMask) + uPhoneAwake * pMask, 0.0, 1.0));
       float imgY = 1.0 - vUv.y;
       vec2 ip = vec2(vUv.x, imgY) * vec2(960.0, 540.0);
-      // frozen beam baked into the photo
+      // Neutralize static scanner beam baked into the photo
       vec2 b0 = vec2(182.0, 395.0), bd = vec2(365.0, 337.0) - b0;
       float bh = clamp(dot(ip - b0, bd) / dot(bd, bd), 0.0, 1.0);
       float baked = 1.0 - smoothstep(5.0, 13.0, length(ip - b0 - bd * bh));
       col = mix(col, vec3(col.r) * vec3(1.0, 1.03, 1.07), baked);
-      // moving beam: sweeps from the back of the glass to the front
+      // Perspective-aligned moving beam across scanner bed
       float st = uScanPhase > 0.001 ? uScanPhase : 0.5 + 0.42 * sin(uTime * 0.9);
       vec2 sa = mix(vec2(140.0, 340.0), vec2(266.0, 450.0), st);
       vec2 sd = mix(vec2(292.0, 294.0), vec2(440.0, 387.0), st) - sa;
@@ -413,7 +420,7 @@ const FRAG_SHADER = /* glsl */ `
       float sdist = length(ip - sa - sd * sh);
       float beam = exp(-sdist * sdist / 6.0) + 0.25 * exp(-sdist * sdist / 120.0);
       col += vec3(0.14, 0.82, 1.0) * beam * (uScanPhase > 0.001 ? 0.75 : 0.30);
-      // GST calculator: LCD lights up and keys ripple
+      // GST calculator LCD & key ripple
       if (uCalc > 0.001) {
         float lcd = exp(-pow((ip.x - 514.0) / 30.0, 2.0) - pow((ip.y - 328.0) / 8.0, 2.0));
         float keys = exp(-pow((ip.x - 560.0) / 55.0, 2.0) - pow((ip.y - 362.0) / 26.0, 2.0));
@@ -426,7 +433,7 @@ const FRAG_SHADER = /* glsl */ `
     // WORLD 7 · BIOMETRIC SAFE VAULT: Crisp Sharpening + Independent Passkey LED + Safe Door Swing
     else if (uWorldId < 7.5) {
       colA = sampleCrisp(uTexA, vUv, 0.34);
-      colB = sampleCrisp(uTexB, vUv, 0.34);
+      if (uMix > 0.001) colB = sampleCrisp(uTexB, vUv, 0.34);
       float doorM = smoothstep(0.08, 0.96, uMix);
       float localM = smoothstep(0.0, 1.0, doorM * 1.25 - (vUv.x - 0.55) * 0.35);
       col = mix(colA, colB, localM);
@@ -439,8 +446,8 @@ const FRAG_SHADER = /* glsl */ `
     else {
       float inPhone = smoothstep(0.648, 0.656, vUv.x) * (1.0 - smoothstep(0.706, 0.714, vUv.x))
                     * smoothstep(0.262, 0.274, vUv.y) * (1.0 - smoothstep(0.422, 0.434, vUv.y));
-      colA = sampleCrisp(uTexA, vUv, inPhone > 0.02 ? 0.40 : 0.35);
-      colB = sampleCrisp(uTexB, vUv, inPhone > 0.02 ? 0.45 : 0.35);
+      colA = inPhone > 0.02 ? sampleCrisp(uTexA, vUv, 0.40) : colA;
+      if (uMix > 0.001) colB = inPhone > 0.02 ? sampleCrisp(uTexB, vUv, 0.45) : texture2D(uTexB, vUv).rgb;
       float dPhone = length((vUv - vec2(0.68, 0.35)) * vec2(1.6, 1.0));
       float m = smoothstep(0.0, 1.0, uMix * 1.3 - dPhone * 0.28);
       col = mix(colA, colB, m);
@@ -493,6 +500,11 @@ export class MultiWorld3D {
     this.worlds = {};
     this.uniformsMap = {};
     this.texLoader = new THREE.TextureLoader();
+    this.loadedWorlds = new Set();
+    this._museumCertsLoaded = false;
+    this._blankTex = new THREE.DataTexture(new Uint8Array([9, 11, 16, 255]), 1, 1);
+    this._blankTex.colorSpace = THREE.SRGBColorSpace;
+    this._blankTex.needsUpdate = true;
     this.targetMix = { hero: 0, ltm: 0, sutherland: 0, robowaves: 0, education: 0, jobguard: 0, expense: 0, vault: 0, museum: 0 };
     this.currMix = { hero: 0, ltm: 0, sutherland: 0, robowaves: 0, education: 0, jobguard: 0, expense: 0, vault: 0, museum: 0 };
     this.gpuFanModeIdx = 1; // 0=Idle(0.6x), 1=Load(1.5x), 2=Turbo(2.8x), 3=Paused
@@ -549,6 +561,9 @@ export class MultiWorld3D {
     this.heroVideo = null;
     this.heroVideoTex = null;
     this.heroVideoReady = false;
+    this.heroIdleVideo = null;
+    this.heroIdleVideoTex = null;
+    this.heroIdleVideoReady = false;
     this.heroVideoPlaying = false;
     this._heroBlobUrl = null;
     this._lastSeekTime = -1;
@@ -565,6 +580,17 @@ export class MultiWorld3D {
     this.certMeshes = [];
     this.raycaster = new THREE.Raycaster();
 
+    this._goalPos = new THREE.Vector3();
+    this._goalLook = new THREE.Vector3();
+    this._lastHeroZoomCls = false;
+    this._lastHidePins = false;
+    this._lastSteamRate = 1.0;
+    this._isLowEnd = ((navigator.hardwareConcurrency || 4) <= 4) || ((navigator.deviceMemory || 8) <= 4);
+    this._perfFrames = 0;
+    this._perfAccum = 0;
+    this._perfDegraded = false;
+    this._rafId = 0;
+    this._tabHidden = false;
     this.spotUV = new THREE.Vector2(0.5, 0.5);
     this.spotTargetAmt = 0;
     this.spotAmt = 0;
@@ -590,8 +616,20 @@ export class MultiWorld3D {
   }
 
   _initRenderer() {
-    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    document.addEventListener('visibilitychange', () => {
+      this._tabHidden = document.hidden;
+      if (this._tabHidden) {
+        if (this.heroIdleVideo && !this.heroIdleVideo.paused) this.heroIdleVideo.pause();
+        if (this.heroVideo && !this.heroVideo.paused) this.heroVideo.pause();
+      } else {
+        this.clock.getDelta();
+        if (this.activeKey === 'hero' && this.heroIdleVideo && this.heroIdleVideoReady && this.monScroll < 0.015) {
+          this.heroIdleVideo.play().catch(() => {});
+        }
+      }
+    });
   }
 
   _initScene() {
@@ -642,7 +680,7 @@ export class MultiWorld3D {
     if (minDim <= 300 && effW < 520) return '480p';
     if (minDim <= 350 && effW < 640) return '720p';
     const longSide = Math.round(Math.max(window.innerWidth, window.innerHeight) * dpr);
-    if (longSide >= 1600 && !(conn && conn.saveData)) return '4k';
+    if (window.innerWidth >= 1024 && longSide >= 1400 && !(conn && conn.saveData)) return '4k';
     return '1080p';
   }
 
@@ -664,6 +702,7 @@ export class MultiWorld3D {
     tex.generateMipmaps = false;
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
+    tex.anisotropy = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
     return tex;
   }
 
@@ -682,21 +721,23 @@ export class MultiWorld3D {
     const nativeDpr = window.devicePixelRatio || 1;
     const maxHeights = { '4k': 2160, '1080p': 1080, '720p': 720, '480p': 480, '320p': 320, '240p': 240, '144p': 144 };
     const targetH = maxHeights[tier] || 1080;
-    let dpr = Math.min(nativeDpr, tier === '4k' ? 3 : 2);
+    const isMob = w <= 1024;
+    let dpr;
     if (tier === '320p' || tier === '240p' || tier === '144p') {
       dpr = Math.max(0.25, Math.min(1.0, targetH / Math.max(h, 1)));
-    } else if (tier === '480p') {
-      dpr = Math.max(0.85, Math.min(nativeDpr, 1.25));
-    } else if (tier === '1080p') {
-      dpr = Math.min(2.5, Math.max(nativeDpr, 1080 / Math.max(h, 1)));
-    } else if (tier === '4k') {
-      dpr = Math.min(3.0, Math.max(nativeDpr, 2160 / Math.max(h, 1)));
+    } else if (tier === '480p' || tier === '720p') {
+      dpr = Math.min(nativeDpr, 1.0);
+    } else if (this.qualityPref === '4k') {
+      // Explicit manual 4K override
+      dpr = Math.min(nativeDpr, 2.0);
+    } else {
+      // Auto / 1080p: crisp native 1:1 pixels, never supersampling above nativeDpr!
+      const cap = this._perfDegraded ? 1.0 : (this._isLowEnd || isMob ? 1.25 : 1.5);
+      dpr = Math.min(nativeDpr, cap);
     }
-    // Auto mode keeps 4K textures but does not force a 4K render buffer
-    if (this.qualityPref === 'auto' && tier === '4k') dpr = Math.min(nativeDpr, 2);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
-    const sharp = tier === '4k' ? 1.15 : (tier === '1080p' ? 1.0 : 0.82);
+    const sharp = this._perfDegraded ? 0.0 : (tier === '4k' ? 1.0 : (tier === '1080p' ? 0.92 : 0.75));
     Object.values(this.uniformsMap).forEach((u) => {
       if (u.uSharpness) u.uSharpness.value = sharp;
     });
@@ -718,6 +759,7 @@ export class MultiWorld3D {
 
     if ((changed || forceReload) && Object.keys(this.uniformsMap).length) {
       Object.entries(this.uniformsMap).forEach(([k, u]) => {
+        if (!this.loadedWorlds.has(k)) return;
         const m = this.worldMedia[k];
         if (!m) return;
         const urlA = this._resolveMediaUrl(m.colorA, nextTier);
@@ -755,15 +797,19 @@ export class MultiWorld3D {
   _buildWorldStage(key) {
     const g = new THREE.Group();
     const m = this.worldMedia[key];
-    const texA = this._loadCrispTex(this._resolveMediaUrl(m.colorA, this.activeTier));
-    const texB = this._loadCrispTex(this._resolveMediaUrl(m.colorB, this.activeTier));
-    const texC = m.colorC ? this._loadCrispTex(this._resolveMediaUrl(m.colorC, this.activeTier)) : texA;
-    const depTex = this.texLoader.load(m.depth);
+    const eager = key === 'hero';
+    const texA = this._blankTex;
+    const texB = this._blankTex;
+    const texC = this._blankTex;
+    const depTex = eager ? this.texLoader.load(m.depth) : this._blankTex;
+    if (eager) this.loadedWorlds.add(key);
 
     const uniforms = {
       uTexA: { value: texA },
       uTexB: { value: texB },
       uTexC: { value: texC },
+      uSteamVid: { value: this._blankTex },
+      uHasSteamVid: { value: 0.0 },
       uLtmView: { value: 0.0 },
       uLtmLampOff: { value: 0.0 },
       uLtmBadgeSpot: { value: 0.0 },
@@ -799,10 +845,13 @@ export class MultiWorld3D {
       uSharpness: { value: 1.05 },
     };
     this.uniformsMap[key] = uniforms;
-    if (texA.image && texA.image.width) uniforms.uTexelSize.value.set(1.0 / texA.image.width, 1.0 / texA.image.height);
-    else { const origOnLoad = texA.onUpdate; texA.onUpdate = () => { if (texA.image && texA.image.width) uniforms.uTexelSize.value.set(1.0 / texA.image.width, 1.0 / texA.image.height); if (origOnLoad) origOnLoad(); }; }
+    if (eager) {
+      uniforms.uTexA.value = this._loadCrispTex(this._resolveMediaUrl(m.colorA, this.activeTier), uniforms);
+      uniforms.uTexB.value = this._loadCrispTex(this._resolveMediaUrl(m.colorB, this.activeTier));
+      uniforms.uTexC.value = m.colorC ? this._loadCrispTex(this._resolveMediaUrl(m.colorC, this.activeTier)) : uniforms.uTexA.value;
+    }
 
-    const geo = new THREE.PlaneGeometry(6.8, 3.825, 84, 48);
+    const geo = new THREE.PlaneGeometry(6.8, 3.825, 36, 20);
     const mat = new THREE.ShaderMaterial({
       uniforms,
       vertexShader: VERT_SHADER,
@@ -835,7 +884,7 @@ export class MultiWorld3D {
       const fw = 0.94, fh = fw / 1.41;
       const frame = new THREE.Mesh(new RoundedBoxGeometry(fw, fh, 0.032, 3, 0.008), brassMat);
       fg.add(frame);
-      const tex = this._loadCertTex(this.certSrcs[s.idx]);
+      const tex = this._blankTex;
       const art = new THREE.Mesh(
         new THREE.PlaneGeometry(fw - 0.045, fh - 0.045),
         new THREE.MeshBasicMaterial({ map: tex, color: '#cfc8ba' })
@@ -848,6 +897,57 @@ export class MultiWorld3D {
       fg.add(art);
       this.worlds.museum.add(fg);
     });
+  }
+
+  _evictDistantWorlds(activeKey) {
+    const actIdx = WORLD_INDEX[activeKey] ?? 0;
+    for (const k of Array.from(this.loadedWorlds)) {
+      if (k === 'hero' || k === activeKey || k === this.prevKey) continue;
+      const idx = WORLD_INDEX[k] ?? 0;
+      if (Math.abs(idx - actIdx) >= 3) {
+        const u = this.uniformsMap[k];
+        if (u) {
+          ['uTexA', 'uTexB', 'uTexC', 'uDepth'].forEach((prop) => {
+            const tex = u[prop]?.value;
+            if (tex && tex !== this._blankTex && typeof tex.dispose === 'function') {
+              tex.dispose();
+            }
+            if (u[prop]) u[prop].value = this._blankTex;
+          });
+        }
+        this.loadedWorlds.delete(k);
+      }
+    }
+  }
+
+  _ensureWorldTextures(key) {
+    if (!key || this.loadedWorlds.has(key)) return;
+    const u = this.uniformsMap[key];
+    const m = this.worldMedia[key];
+    if (!u || !m) return;
+    this.loadedWorlds.add(key);
+    const texA = this._loadCrispTex(this._resolveMediaUrl(m.colorA, this.activeTier), u);
+    const texB = this._loadCrispTex(this._resolveMediaUrl(m.colorB, this.activeTier));
+    const texC = m.colorC ? this._loadCrispTex(this._resolveMediaUrl(m.colorC, this.activeTier)) : texA;
+    const depTex = this.texLoader.load(m.depth);
+    u.uTexA.value = texA;
+    u.uTexB.value = texB;
+    u.uTexC.value = texC;
+    u.uDepth.value = depTex;
+
+    if (key === 'museum' && !this._museumCertsLoaded) {
+      this._museumCertsLoaded = true;
+      this.museumWallSlots.forEach((slot) => {
+        const idx = slot.art.userData.certIdx;
+        const src = this.certSrcs[idx];
+        if (!src) return;
+        const tex = this._loadCertTex(src);
+        this.certTexCache.set(src, tex);
+        slot.art.material.map = tex;
+        slot.art.material.emissiveMap = tex;
+        slot.art.material.needsUpdate = true;
+      });
+    }
   }
 
   _rebuildPinsForWorld(key) {
@@ -881,7 +981,11 @@ export class MultiWorld3D {
         const lblEl = btn.querySelector('.obj-pin-lbl');
         if (lblEl && this.museumWallLabels[si]) lblEl.textContent = this.museumWallLabels[si];
       }
-      this.pinEls.push({ el: btn, vec: new THREE.Vector3(...h.pos) });
+      this.pinEls.push({ el: btn, vec: new THREE.Vector3(...h.pos), halfW: 52, vis: true, lx: -9999, ly: -9999 });
+    });
+    // Measure pin widths once after append (zero per-frame layout reflow!)
+    requestAnimationFrame(() => {
+      this.pinEls.forEach((p) => { p.halfW = Math.max(36, (p.el.offsetWidth || 90) * 0.5); });
     });
   }
 
@@ -889,19 +993,27 @@ export class MultiWorld3D {
     if (!this.pinEls.length) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    this.pinEls.forEach(({ el, vec }) => {
-      this._projVec.copy(vec).project(this.camera);
+    const zoomedAway = this.activeKey === 'hero' && this.monScroll > 0.12;
+    for (let i = 0; i < this.pinEls.length; i++) {
+      const p = this.pinEls[i];
+      this._projVec.copy(p.vec).project(this.camera);
       const x = (this._projVec.x * 0.5 + 0.5) * w;
       const y = (-this._projVec.y * 0.5 + 0.5) * h;
-      const zoomedAway = this.activeKey === 'hero' && this.monScroll > 0.12;
       const inBounds = !zoomedAway && this._projVec.z < 1 && x > 20 && x < w - 20 && y > 56 && y < h - 50;
-      el.style.display = inBounds ? 'inline-flex' : 'none';
-      if (inBounds) {
-        const halfW = Math.min((el.offsetWidth || 80) * 0.5, w * 0.45);
-        const cx = Math.max(halfW + 8, Math.min(w - halfW - 8, x));
-        el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      if (inBounds !== p.vis) {
+        p.vis = inBounds;
+        p.el.style.display = inBounds ? 'inline-flex' : 'none';
       }
-    });
+      if (inBounds) {
+        const hw = Math.min(p.halfW, w * 0.45);
+        const cx = Math.max(hw + 8, Math.min(w - hw - 8, x));
+        if (Math.abs(cx - p.lx) > 0.35 || Math.abs(y - p.ly) > 0.35) {
+          p.lx = cx;
+          p.ly = y;
+          p.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        }
+      }
+    }
   }
 
   _initControls() {
@@ -992,6 +1104,7 @@ export class MultiWorld3D {
     const changed = oldKey !== key || !this.pinEls.length;
     this.activeKey = key;
     this.spotTargetAmt = 0;
+    if (key !== 'hero') document.body.classList.remove('hero-mon-zoomed');
 
     if (!instant && oldKey && oldKey !== key && this.worlds[oldKey]) {
       this.prevKey = oldKey;
@@ -1020,6 +1133,13 @@ export class MultiWorld3D {
           this.uniformsMap[k].uWarp.value = 0.0;
         }
       });
+    }
+    this._ensureWorldTextures(key);
+    this._evictDistantWorlds(key);
+    const wList = ['hero', 'ltm', 'sutherland', 'robowaves', 'education', 'jobguard', 'expense', 'vault', 'museum'];
+    const nextW = wList[wList.indexOf(key) + 1];
+    if (nextW && key !== 'hero') {
+      setTimeout(() => this._ensureWorldTextures(nextW), 300);
     }
     if (changed) this._rebuildPinsForWorld(key);
     if (this.gltfStage) this.gltfStage.setActiveWorld(key);
@@ -1316,6 +1436,7 @@ export class MultiWorld3D {
 
   toggleActiveVideoPlay() {
     const k = this.activeKey;
+    if (k === 'hero' && this._ensureHeroVideoLoaded) this._ensureHeroVideoLoaded();
     if (k === 'hero' && this.heroVideoReady) {
       if (this.heroVideo.paused) {
         if (this.heroVideo.currentTime >= (this.heroVideo.duration || 5) - 0.12) {
@@ -1402,10 +1523,16 @@ export class MultiWorld3D {
     vid.muted = true;
     vid.playsInline = true;
     vid.loop = true;
-    vid.preload = 'auto';
+    vid.preload = 'none';
     vid.crossOrigin = 'anonymous';
     vid.dataset.tierSrc = vidUrl;
-    vid.src = vidUrl;
+    this._heroVidLoaded = false;
+    this._ensureHeroVideoLoaded = () => {
+      if (this._heroVidLoaded || !this.heroVideo) return;
+      this._heroVidLoaded = true;
+      this.heroVideo.src = this.heroVideo.dataset.tierSrc || vidUrl;
+      this.heroVideo.load();
+    };
 
     const vtex = new THREE.VideoTexture(vid);
     vtex.colorSpace = THREE.SRGBColorSpace;
@@ -1420,7 +1547,8 @@ export class MultiWorld3D {
     const onReady = () => {
       this.heroVideoReady = true;
       if (this.uniformsMap.hero) {
-        this.uniformsMap.hero.uTexA.value = vtex;
+        if (!this.heroStaticTexA) this.heroStaticTexA = this.uniformsMap.hero.uTexA.value;
+        if (this.monScroll >= 0.015) this.uniformsMap.hero.uTexA.value = vtex;
       }
       this._seekHeroVideo(this.monScroll);
       vtex.needsUpdate = true;
@@ -1437,7 +1565,39 @@ export class MultiWorld3D {
         this._seekHeroVideo(next);
       }
     });
-    vid.load();
+    // Defer hero scroll video download until user scrolls/focuses monitor (saves 3.5+ MB on initial load)
+
+    // Real looping MP4 VideoTexture for idle World 1 desk (100% video-driven coffee steam)
+    if (m.idleVideo) {
+      const idleVid = document.createElement('video');
+      idleVid.muted = true;
+      idleVid.playsInline = true;
+      idleVid.loop = true;
+      idleVid.autoplay = true;
+      idleVid.preload = 'auto';
+      idleVid.crossOrigin = 'anonymous';
+      idleVid.src = m.idleVideo;
+
+      const idleTex = new THREE.VideoTexture(idleVid);
+      idleTex.colorSpace = THREE.SRGBColorSpace;
+      idleTex.minFilter = THREE.LinearFilter;
+      idleTex.magFilter = THREE.LinearFilter;
+      idleTex.anisotropy = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
+      idleTex.generateMipmaps = false;
+
+      this.heroIdleVideo = idleVid;
+      this.heroIdleVideoTex = idleTex;
+
+      idleVid.addEventListener('loadeddata', () => {
+        this.heroIdleVideoReady = true;
+        idleVid.play().catch(() => {});
+        if (this.uniformsMap.hero) {
+          this.uniformsMap.hero.uSteamVid.value = idleTex;
+          this.uniformsMap.hero.uHasSteamVid.value = 1.0;
+        }
+      }, { once: true });
+      idleVid.load();
+    }
   }
 
   _seekHeroVideo(norm01) {
@@ -1457,6 +1617,7 @@ export class MultiWorld3D {
   }
 
   scrollMonitor(delta01 = null) {
+    if ((delta01 === null || delta01 > 0.01) && this._ensureHeroVideoLoaded) this._ensureHeroVideoLoaded();
     if (this.heroVideo && !this.heroVideo.paused) {
       this.heroVideo.pause();
       this.heroVideoPlaying = false;
@@ -1473,9 +1634,26 @@ export class MultiWorld3D {
   updateClock() {}
 
   _animate() {
-    requestAnimationFrame(() => this._animate());
+    this._rafId = requestAnimationFrame(() => this._animate());
+    if (this._tabHidden) return;
     const rawDt = Math.min(this.clock.getDelta(), 0.15);
     const t = this.clock.elapsedTime;
+
+    // Auto-adaptive performance guard for low-end laptops/phones: if avg frame > 32ms (< 31 FPS), step down DPR & disable dust/CAS
+    if (!this._perfDegraded && rawDt > 0.004 && rawDt < 0.14) {
+      this._perfFrames++;
+      this._perfAccum += rawDt;
+      if (this._perfFrames >= 40) {
+        const avgMs = (this._perfAccum / this._perfFrames) * 1000;
+        if (avgMs > 32) {
+          this._perfDegraded = true;
+          if (this.dustPoints) this.dustPoints.visible = false;
+          this._applyRendererTier(this.activeTier);
+        }
+        this._perfFrames = 0;
+        this._perfAccum = 0;
+      }
+    }
 
     this.smoothPointer.x += (this.pointer.x - this.smoothPointer.x) * Math.min(1, rawDt * 5.0);
     this.smoothPointer.y += (this.pointer.y - this.smoothPointer.y) * Math.min(1, rawDt * 5.0);
@@ -1511,6 +1689,38 @@ export class MultiWorld3D {
       u.uSteamBoost.value = this.steamBoost;
       u.uCalc.value = this.calcPulse || 0;
       u.uMonZoom.value = this.monScroll;
+      if (this.activeKey === 'hero' && this.uniformsMap.hero) {
+        if (!this.heroStaticTexA) this.heroStaticTexA = this.uniformsMap.hero.uTexA.value;
+        const wantZoomVid = this.monScroll >= 0.015 && this.heroVideoReady && this.heroVideoTex;
+        const targetTex = wantZoomVid ? this.heroVideoTex : this.heroStaticTexA;
+        const zoomedHero = this.monScroll > 0.06;
+        if (zoomedHero !== this._lastHeroZoomCls) {
+          this._lastHeroZoomCls = zoomedHero;
+          document.body.classList.toggle('hero-mon-zoomed', zoomedHero);
+        }
+        if (targetTex && this.uniformsMap.hero.uTexA.value !== targetTex) {
+          this.uniformsMap.hero.uTexA.value = targetTex;
+          if (wantZoomVid && this.heroVideo && this.heroVideo.videoWidth) {
+            this.uniformsMap.hero.uTexelSize.value.set(1.0 / this.heroVideo.videoWidth, 1.0 / this.heroVideo.videoHeight);
+          } else if (this.heroStaticTexA && this.heroStaticTexA.image && this.heroStaticTexA.image.width) {
+            this.uniformsMap.hero.uTexelSize.value.set(1.0 / this.heroStaticTexA.image.width, 1.0 / this.heroStaticTexA.image.height);
+          }
+        }
+        if (this.heroIdleVideo && this.heroIdleVideoReady) {
+          if (wantZoomVid) {
+            if (!this.heroIdleVideo.paused) this.heroIdleVideo.pause();
+          } else {
+            if (this.heroIdleVideo.paused) this.heroIdleVideo.play().catch(() => {});
+            const rate = Number((1.0 + this.steamBoost * 0.65).toFixed(2));
+            if (rate !== this._lastSteamRate) {
+              this._lastSteamRate = rate;
+              this.heroIdleVideo.playbackRate = rate;
+            }
+          }
+        }
+      } else if (this.heroIdleVideo && !this.heroIdleVideo.paused) {
+        this.heroIdleVideo.pause();
+      }
       u.uScanPhase.value = this.ocrScanPhase;
       u.uLtmView.value = this.ltmViewCurr;
       u.uLtmLampOff.value = this.ltmLampCurr;
@@ -1553,70 +1763,49 @@ export class MultiWorld3D {
     }
     if (this.pinsContainer) {
       const hidePins = this.activeKey === 'hero' && monZoom > 0.18;
-      this.pinsContainer.style.opacity = hidePins ? '0' : '1';
-      this.pinsContainer.style.pointerEvents = hidePins ? 'none' : '';
+      if (hidePins !== this._lastHidePins) {
+        this._lastHidePins = hidePins;
+        this.pinsContainer.style.opacity = hidePins ? '0' : '1';
+        this.pinsContainer.style.pointerEvents = hidePins ? 'none' : '';
+      }
     }
     if (!this.freeOrbit && this.activeKey === 'ltm' && this.ltmFocused) {
-      const focusPos = new THREE.Vector3(0.02, 0.30, 2.38);
-      const focusLook = new THREE.Vector3(0.02, 0.30, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(0.02, 0.30, 2.38); this._goalLook.set(0.02, 0.30, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'sutherland' && this.suthFocused) {
-      const focusPos = new THREE.Vector3(0.16, 0.36, 2.36);
-      const focusLook = new THREE.Vector3(0.16, 0.36, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(0.16, 0.36, 2.36); this._goalLook.set(0.16, 0.36, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'robowaves' && this.roboFocused) {
-      const focusPos = new THREE.Vector3(1.52, 0.56, 2.34);
-      const focusLook = new THREE.Vector3(1.52, 0.56, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(1.52, 0.56, 2.34); this._goalLook.set(1.52, 0.56, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'education' && this.eduFocused) {
-      const focusPos = new THREE.Vector3(-0.36, -0.64, 2.22);
-      const focusLook = new THREE.Vector3(-0.36, -0.64, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(-0.36, -0.64, 2.22); this._goalLook.set(-0.36, -0.64, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'jobguard' && this.jgFocused) {
-      const focusPos = new THREE.Vector3(2.68, 0.24, 1.56);
-      const focusLook = new THREE.Vector3(2.86, 0.24, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(2.68, 0.24, 1.56); this._goalLook.set(2.86, 0.24, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'expense' && this.expFocused) {
-      const focusPos = new THREE.Vector3(-0.22, 0.04, 1.72);
-      const focusLook = new THREE.Vector3(-0.22, 0.04, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(-0.22, 0.04, 1.72); this._goalLook.set(-0.22, 0.04, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'vault' && this.vaultFocused) {
-      const focusPos = new THREE.Vector3(1.52, 0.14, 1.92);
-      const focusLook = new THREE.Vector3(1.58, 0.14, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(1.52, 0.14, 1.92); this._goalLook.set(1.58, 0.14, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.activeKey === 'museum' && this.museumFocused) {
-      const focusPos = new THREE.Vector3(1.06, 0.34, 2.38);
-      const focusLook = new THREE.Vector3(1.06, 0.34, 0.0);
-      this.camera.position.lerp(focusPos, 0.09);
-      this.controls.target.lerp(focusLook, 0.09);
+      this._goalPos.set(1.06, 0.34, 2.38); this._goalLook.set(1.06, 0.34, 0.0); this.camera.position.lerp(this._goalPos, 0.09); this.controls.target.lerp(this._goalLook, 0.09);
       this.camera.lookAt(this.controls.target);
     } else if (!this.freeOrbit && this.basePos) {
       const pAmt = 1.0 - monZoom;
       const idleX = Math.sin(t * 0.45) * 0.14 * pAmt;
       const idleY = Math.cos(t * 0.35) * 0.06 * pAmt;
       const targetZ = this.basePos.z * pAmt + (this.fullScreenZ || this.basePos.z) * monZoom;
-      const goalPos = new THREE.Vector3(
+      this._goalPos.set(
         this.basePos.x * pAmt + this.smoothPointer.x * 0.42 * pAmt + idleX,
         this.basePos.y * pAmt - this.smoothPointer.y * 0.20 * pAmt + idleY,
         targetZ
       );
-      const goalLook = new THREE.Vector3(this.baseLook.x * pAmt, this.baseLook.y * pAmt, 0);
-      this.camera.position.lerp(goalPos, 0.10);
-      this.controls.target.lerp(goalLook, 0.10);
+      this._goalLook.set(this.baseLook.x * pAmt, this.baseLook.y * pAmt, 0);
+      this.camera.position.lerp(this._goalPos, 0.10);
+      this.controls.target.lerp(this._goalLook, 0.10);
       this.camera.lookAt(this.controls.target);
     } else {
       this.controls.update();
@@ -1670,7 +1859,7 @@ export class MultiWorld3D {
       this.worlds[this.activeKey].position.z += (diveZ - this.worlds[this.activeKey].position.z) * 0.12;
     }
 
-    if (this.dustPoints) {
+    if (this.dustPoints && this.dustPoints.visible) {
       const posAttr = this.dustPoints.geometry.attributes.position;
       const arr = posAttr.array;
       const speedZ = 0.14 + totalWarp * 4.8;
