@@ -137,7 +137,7 @@ export const CERTIFICATES = [
 export const DEGREE_CERT_SRC = 'assets/credentials/anna_university_degree.webp';
 
 export const WORLD_MEDIA = {
-  hero:       { colorA: 'assets/worlds/world1_desk.webp',        colorB: 'assets/worlds/world1_desk_b.webp',        depth: 'assets/worlds/world1_desk_depth.webp',       video: 'assets/videos/world1_desk.mp4' },
+  hero:       { colorA: 'assets/worlds/world1_desk.webp',        colorB: 'assets/worlds/world1_desk_b.webp',        depth: 'assets/worlds/world1_desk_depth.webp',       video: 'assets/videos/world1_desk.mp4', idleVideo: 'assets/videos/world1_idle.mp4' },
   ltm:        { colorA: 'assets/worlds/world2_ltm.webp',         colorB: 'assets/worlds/world2_ltm_b.webp',         colorC: 'assets/worlds/world2_ltm_c.webp', depth: 'assets/worlds/world2_ltm_depth.webp' },
   sutherland: { colorA: 'assets/worlds/world3_sutherland.webp',  colorB: 'assets/worlds/world3_sutherland_b.webp',  colorC: 'assets/worlds/world3_sutherland_c.webp', depth: 'assets/worlds/world3_sutherland_depth.webp' },
   robowaves:  { colorA: 'assets/worlds/world4_robowaves.webp',   colorB: 'assets/worlds/world4_robowaves_b.webp',   colorC: 'assets/worlds/world4_robowaves_c.webp', depth: 'assets/worlds/world4_robowaves_depth.webp' },

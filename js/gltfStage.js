@@ -47,7 +47,7 @@ export class GLTFModelStage {
     this.ndc = new THREE.Vector2();
     this.drag = { active: false, key: null, lastX: 0, lastY: 0 };
 
-    this._initEnvironmentAndLights();
+    this._envReady = false;
     this._bindPointerControls();
     this._loadManifest();
 
@@ -102,6 +102,7 @@ export class GLTFModelStage {
       return;
     }
     try {
+      if (typeof window !== 'undefined' && window.__EMBEDDED_ASSETS__) return;
       const res = await fetch(this.manifestUrl, { cache: 'no-cache' });
       if (!res.ok) return;
       const json = await res.json();
@@ -128,6 +129,10 @@ export class GLTFModelStage {
   loadModel(worldKey, configOrUrl) {
     const cfg = typeof configOrUrl === 'string' ? { file: configOrUrl } : (configOrUrl || {});
     if (!cfg.file) return Promise.resolve(null);
+    if (!this._envReady) {
+      this._envReady = true;
+      this._initEnvironmentAndLights();
+    }
 
     const url = /^(https?:|blob:|data:|\.?\/)/i.test(cfg.file)
       ? cfg.file
